@@ -1,0 +1,62 @@
+:root {
+  color-scheme: light;
+}
+
+html {
+  scrollbar-gutter: stable;
+}
+
+body {
+  background-color: var(--bg, #FAF7F5);
+  color: var(--ink, #231A1E);
+  font-family: 'Outfit', system-ui, -apple-system, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+.ui-select {
+  min-height: 48px;
+  appearance: none;
+  background-color: #FFFFFF;
+  border: 1px solid rgba(35, 26, 30, 0.14);
+  border-radius: 12px;
+  padding: 0 36px 0 14px;
+  color: #231A1E;
+  background-image: linear-gradient(45deg, transparent 50%, #6E5D63 50%),
+    linear-gradient(135deg, #6E5D63 50%, transparent 50%);
+  background-position: calc(100% - 18px) 50%, calc(100% - 13px) 50%;
+  background-size: 5px 5px, 5px 5px;
+  background-repeat: no-repeat;
+}
+
+.ui-select:focus {
+  outline: 2px solid rgba(184, 107, 128, 0.35);
+  border-color: #B86B80;
+}
+
+@media (max-width: 767px) {
+  input,
+  select,
+  textarea,
+  .ui-select {
+    font-size: 16px;
+  }
+}
+
+*::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+*::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+*::-webkit-scrollbar-thumb {
+  background: rgba(35, 26, 30, 0.16);
+  border-radius: 9999px;
+}
+
+*::-webkit-scrollbar-thumb:hover {
+  background: rgba(184, 107, 128, 0.45);
+}

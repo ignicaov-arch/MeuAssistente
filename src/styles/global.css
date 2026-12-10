@@ -1,0 +1,124 @@
+@import "tailwindcss";
+@import "./system-controls.css";
+
+@theme {
+  --font-display: 'Cormorant Garamond', Georgia, serif;
+  --font-sans: 'Outfit', system-ui, -apple-system, sans-serif;
+  --color-bg: #FAF7F5;
+  --color-surface: #FFFFFF;
+  --color-ink: #231A1E;
+  --color-muted: #6E5D63;
+  --color-blush: #B86B80;
+  --color-blush-soft: #F3E4E8;
+  --color-gold: #B5894B;
+  --color-gold-soft: #F6EFE2;
+  --color-sage: #4A6151;
+  --color-sage-soft: #E9EFEA;
+}
+
+:root {
+  --bg: #FAF7F5;
+  --surface: #FFFFFF;
+  --ink: #231A1E;
+  --muted: #6E5D63;
+  --blush: #B86B80;
+  --blush-soft: #F3E4E8;
+  --gold: #B5894B;
+  --gold-soft: #F6EFE2;
+  --sage: #4A6151;
+  --sage-soft: #E9EFEA;
+  --hairline: rgba(35, 26, 30, 0.09);
+}
+
+.font-display {
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  letter-spacing: -0.01em;
+}
+
+.glass-card {
+  background: rgba(255, 255, 255, 0.88);
+  backdrop-filter: blur(12px);
+  border: 1px solid var(--hairline);
+  border-radius: 20px;
+  box-shadow: 0 10px 30px -18px rgba(35, 26, 30, 0.16);
+}
+
+.ui-input {
+  width: 100%;
+  min-height: 46px;
+  border-radius: 12px;
+  border: 1px solid rgba(35, 26, 30, 0.14);
+  background-color: #FFFFFF;
+  padding: 10px 14px;
+  color: var(--ink);
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.ui-input:focus {
+  outline: none;
+  border-color: var(--blush);
+  box-shadow: 0 0 0 3px rgba(184, 107, 128, 0.16);
+}
+
+.btn-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 0 20px;
+  border-radius: 9999px;
+  background-color: var(--blush);
+  color: #FFFFFF;
+  font-weight: 500;
+  transition: transform 0.15s ease, background-color 0.15s ease;
+  cursor: pointer;
+}
+
+.btn-primary:hover:not(:disabled) {
+  background-color: #A4596E;
+}
+
+.btn-primary:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.btn-gold {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 0 20px;
+  border-radius: 9999px;
+  background-color: var(--gold);
+  color: #FFFFFF;
+  font-weight: 500;
+  transition: background-color 0.15s ease;
+  cursor: pointer;
+}
+
+.btn-gold:hover:not(:disabled) {
+  background-color: #9C743C;
+}
+
+.btn-secondary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 0 18px;
+  border-radius: 9999px;
+  background-color: var(--surface);
+  color: var(--ink);
+  border: 1px solid var(--hairline);
+  font-weight: 500;
+  transition: background-color 0.15s ease;
+  cursor: pointer;
+}
+
+.btn-secondary:hover:not(:disabled) {
+  background-color: var(--blush-soft);
+}

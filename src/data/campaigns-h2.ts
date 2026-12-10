@@ -1,0 +1,118 @@
+import type { CampaignEntry } from './campaigns-types';
+
+export const CAMPAIGNS_H2: readonly CampaignEntry[] = [
+  {
+    id: 'jun-cartao-carro',
+    month: 6,
+    monthLabel: 'Junho (Ação Local)',
+    title: 'Cartão Mimo no Carro — Prospecção Hiperlocal',
+    theme: 'Ação offline estratégica em estacionamentos e comércios parceiros do bairro',
+    objective: 'Atrair novas pacientes qualificadas num raio de 3 km da clínica.',
+    targetAudience: 'Mulheres frequentadoras de academias, salões, cafés e clínicas parceiras.',
+    offerIdea: 'Cartão A6 com QR Code para diagnóstico ou mimo exclusivo na primeira avaliação.',
+    phases: [
+      { phase: 'Produção', days: '10 a 14', focus: 'Criar cartão A6 no Estúdio Interno e validar QR Code.' },
+      { phase: 'Distribuição', days: '15 a 22', focus: 'Entrega em horários estratégicos e parcerias locais.' },
+      { phase: 'Recepção de Leads', days: '16 a 30', focus: 'Atendimento em até 5 minutos no WhatsApp.' },
+    ],
+    checklist: [
+      'Exportar arte A6 em alta resolução no Estúdio Interno.',
+      'Vincular QR Code ao Formulário Público de Leads (/f/:slug).',
+      'Medir quantidade de cartões entregues vs agendamentos.',
+    ],
+  },
+  {
+    id: 'jun-arraia',
+    month: 6,
+    monthLabel: 'Junho (Semana 3–4)',
+    title: 'Arraiá da Beleza — Pescaria / Bingo de Prêmios',
+    theme: 'Clima junino acolhedor com cartela de bingo ou pescaria de benefícios',
+    objective: 'Movimentar a segunda quinzena de junho e estimular retorno de pacientes antigas.',
+    targetAudience: 'Toda a base de pacientes e seguidoras locais.',
+    offerIdea: 'Cartela de Bingo com descontos progressivos ou bônus em procedimentos combinados.',
+    phases: [
+      { phase: 'Convite Arraiá', days: '18 a 21', focus: 'Stories temáticos e abertura no Grupo VIP.' },
+      { phase: 'Dias de Arraiá', days: '22 a 28', focus: 'Atendimento temático com cartela de bingo e café.' },
+    ],
+    checklist: [
+      'Gerar Cartela de Bingo no Estúdio Interno.',
+      'Preparar mesa temática acolhedora sem poluição visual.',
+    ],
+  },
+  {
+    id: 'set-cliente',
+    month: 9,
+    monthLabel: 'Setembro',
+    title: 'Semana do Cliente — Clube do Botox & Fidelidade',
+    theme: 'Recompensa para pacientes recorrentes e lançamento do Cartão Fidelidade',
+    objective: 'Aumentar taxa de retenção e reativar quem aplicou toxina há 4–6 meses.',
+    targetAudience: 'Pacientes que já realizaram ao menos 1 procedimento na clínica.',
+    offerIdea: 'Cartão Fidelidade Clube do Botox + benefício exclusivo na 3ª ou 4ª visita.',
+    phases: [
+      { phase: 'Pré-lista VIP', days: '08 a 11', focus: 'Acesso antecipado para clientes antigas.' },
+      { phase: 'Semana do Cliente', days: '12 a 19', focus: 'Entrega do Cartão Fidelidade e mimos.' },
+      { phase: 'Repescagem', days: '20 a 25', focus: 'Recontato 24h/48h/72h para quem pediu valores.' },
+    ],
+    checklist: [
+      'Imprimir Cartões Fidelidade Clube do Botox no Estúdio.',
+      'Filtrar pacientes sem retorno há mais de 120 dias.',
+    ],
+  },
+  {
+    id: 'out-rosa',
+    month: 10,
+    monthLabel: 'Outubro',
+    title: 'Outubro Rosa — Cuidado Integral & Solidariedade',
+    theme: 'Conscientização, autocuidado feminino e ação social com urna solidária',
+    objective: 'Fortalecer vínculo emocional com a marca e gerar indicações orgânicas.',
+    targetAudience: 'Comunidade feminina local e pacientes recorrentes.',
+    offerIdea: 'Parte da renda ou cupom na Urna Premiada para quem realizar avaliação no mês.',
+    phases: [
+      { phase: 'Conscientização', days: '01 a 10', focus: 'Conteúdo educativo sobre saúde e autoestima.' },
+      { phase: 'Urna Premiada', days: '11 a 25', focus: 'Cupons na urna para sorteio de fim de mês.' },
+      { phase: 'Encerramento', days: '26 a 31', focus: 'Sorteio transparente ao vivo nos Stories.' },
+    ],
+    checklist: [
+      'Preparar Arte da Urna e cupons no Estúdio Interno.',
+      'Registrar todas as participantes para nutrição no Grupo VIP.',
+    ],
+  },
+  {
+    id: 'nov-black-friday',
+    month: 11,
+    monthLabel: 'Novembro',
+    title: 'Black Week VIP — Antecipação & Combos Anuais',
+    theme: 'Maior campanha de caixa do ano com foco em pacotes e antecipação planejada',
+    objective: 'Garantir faturamento recorde com pagamento antecipado e agenda cheia até dezembro.',
+    targetAudience: 'Grupo VIP, base histórica e leads quentes do formulário.',
+    offerIdea: 'Combos fechados com 2 procedimentos + bônus exclusivos para compras em 48h.',
+    phases: [
+      { phase: 'Lista de Espera', days: '01 a 15', focus: 'Captação intensa para o Grupo VIP (70/30).' },
+      { phase: 'Abertura VIP', days: '18 a 22', focus: 'Oferta liberada 24h antes apenas no grupo.' },
+      { phase: 'Black Week Geral', days: '23 a 29', focus: 'Últimas vagas e encerramento com escassez real.' },
+    ],
+    checklist: [
+      'Definir teto máximo de pacotes para não travar a agenda.',
+      'Aplicar rotina de confirmação Pix adiantado.',
+    ],
+  },
+  {
+    id: 'dez-natal',
+    month: 12,
+    monthLabel: 'Dezembro',
+    title: 'Natal & Fim de Ano — Brilho para as Festas',
+    theme: 'Resultados no prazo certo antes do Natal/Réveillon e Gift Cards de fim de ano',
+    objective: 'Lotar a agenda de dezembro respeitando janelas de efeito (15 dias antes do Natal).',
+    targetAudience: 'Pacientes preparando-se para confraternizações, formaturas e viagens.',
+    offerIdea: 'Protocolo Glow Festas + Voucher Presente de Natal para familiares.',
+    phases: [
+      { phase: 'Janela Toxina', days: '01 a 10', focus: 'Última chamada para toxina fazer efeito antes do Natal.' },
+      { phase: 'Glow Express', days: '11 a 22', focus: 'Peelings suaves, hidragloss e limpeza de pele.' },
+      { phase: 'Vouchers & Recesso', days: '23 a 30', focus: 'Venda de Gift Cards e abertura da agenda de janeiro.' },
+    ],
+    checklist: [
+      'Comunicar datas de recesso com antecedência.',
+      'Enviar mensagem de agradecimento e boas festas para toda a base.',
+    ],
+  },
+];

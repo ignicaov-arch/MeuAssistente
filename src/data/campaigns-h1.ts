@@ -1,0 +1,102 @@
+import type { CampaignEntry } from './campaigns-types';
+
+export const CAMPAIGNS_H1: readonly CampaignEntry[] = [
+  {
+    id: 'jan-verao',
+    month: 1,
+    monthLabel: 'Janeiro',
+    title: 'Verão com Pele Protegida & Viço',
+    theme: 'Cuidados de verão, hidratação profunda e retomada de agenda pós-festas',
+    objective: 'Preencher a primeira quinzena de janeiro com protocolos sem downtime e pacotes de hidratação.',
+    targetAudience: 'Pacientes que viajaram ou se expuseram ao sol e querem recuperar o viço.',
+    offerIdea: 'Limpeza de Pele + Hidratação Revitalizante + mimo protetor solar pocket ou voucher de retorno.',
+    phases: [
+      { phase: 'Aquecimento', days: '05 a 08', focus: 'Conteúdo educativo sobre dano solar e desidratação.' },
+      { phase: 'Abertura VIP', days: '09 a 11', focus: 'Condição exclusiva de início de ano no Grupo VIP.' },
+      { phase: 'Fechamento', days: '12 a 16', focus: 'Últimas vagas da semana com agendamento rápido.' },
+    ],
+    checklist: [
+      'Revisar pacientes de outubro/novembro para retorno de toxina.',
+      'Publicar carrossel de cuidados de verão.',
+      'Disparar convite no Grupo VIP com 10 vagas.',
+    ],
+  },
+  {
+    id: 'mar-mulher',
+    month: 3,
+    monthLabel: 'Março',
+    title: 'Mês da Mulher — Autoestima & Autocuidado',
+    theme: 'Valorização feminina, leveza e combos de rejuvenescimento natural',
+    objective: 'Converter novas pacientes e incentivar indicações entre amigas.',
+    targetAudience: 'Mulheres 28–55 anos buscando naturalidade e momento de autocuidado.',
+    offerIdea: 'Combo Toxina + Skinbooster ou sessão bônus para quem trouxer uma amiga.',
+    phases: [
+      { phase: 'Aquecimento', days: '01 a 05', focus: 'Histórias reais e manifesto de autoestima.' },
+      { phase: 'Semana da Mulher', days: '06 a 12', focus: 'Mimo presencial no consultório e roleta de benefícios.' },
+      { phase: 'Extensão VIP', days: '13 a 18', focus: 'Últimos horários do mês para combos selecionados.' },
+    ],
+    checklist: [
+      'Preparar tags e mimos da Semana da Mulher no Estúdio.',
+      'Ativar roleta interativa na recepção.',
+      'Enviar mensagem personalizada para base feminina ativa.',
+    ],
+  },
+  {
+    id: 'abr-pascoa',
+    month: 4,
+    monthLabel: 'Abril',
+    title: 'Páscoa Doce Beleza — Ovos & Envelopes Premiados',
+    theme: 'Gamificação leve com surpresas doces e benefícios em procedimentos',
+    objective: 'Aumentar o ticket médio no consultório com dinâmica presencial de surpresas.',
+    targetAudience: 'Pacientes agendadas no mês e contatos mornos do WhatsApp.',
+    offerIdea: 'Ao fechar procedimento principal, paciente escolhe envelope/ovo premiado com bônus.',
+    phases: [
+      { phase: 'Convite Lúdico', days: '01 a 06', focus: 'Bastidores dos mimos de Páscoa nos Stories.' },
+      { phase: 'Semana Premiada', days: '07 a 15', focus: 'Dinâmica presencial de envelopes/brindes.' },
+      { phase: 'Pós-Páscoa', days: '16 a 20', focus: 'Reaproveitamento de leads que interagiram.' },
+    ],
+    checklist: [
+      'Imprimir vouchers e tags de Páscoa no Estúdio Interno.',
+      'Definir prêmios sem comprometer margem (ex: hidragloss, máscara).',
+      'Registrar cada conversão no Fluxo de Caixa.',
+    ],
+  },
+  {
+    id: 'mai-maes',
+    month: 5,
+    monthLabel: 'Maio',
+    title: 'Dia das Mães — Presenteie com Cuidado',
+    theme: 'Cartões-presente elegantes e protocolos para mães e filhas',
+    objective: 'Vender Gift Vouchers antecipados e atendimentos em dupla (mãe e filha).',
+    targetAudience: 'Filhos/familiares buscando presente memorável e mães da base.',
+    offerIdea: 'Voucher Presenteável com embalagem especial + condição especial para dupla.',
+    phases: [
+      { phase: 'Lançamento Vouchers', days: '01 a 05', focus: 'Divulgação dos cartões-presente físicos e digitais.' },
+      { phase: 'Semana das Mães', days: '06 a 12', focus: 'Atendimento especial com mimo e fotografia.' },
+      { phase: 'Resgate', days: '13 a 25', focus: 'Agendamento dos vouchers adquiridos.' },
+    ],
+    checklist: [
+      'Gerar modelos de Voucher no Estúdio de Materiais.',
+      'Enviar lista de presentes para pacientes masculinos e filhas.',
+      'Confirmar pagamentos antecipados via Pix.',
+    ],
+  },
+  {
+    id: 'jun-namorados',
+    month: 6,
+    monthLabel: 'Junho (Semana 1)',
+    title: 'Dia dos Namorados — Brilho a Dois',
+    theme: 'Preparação express para fotos, lábios hidratados e olhar descansado',
+    objective: 'Impulsionar preenchimento labial, hidragloss e toxina na primeira quinzena.',
+    targetAudience: 'Casais e pacientes que desejam preparo rápido antes do dia 12.',
+    offerIdea: 'Combo Lábios Radiantes (Hidragloss + Skincare) ou Gift Card para presentear.',
+    phases: [
+      { phase: 'Contagem Regressiva', days: '01 a 05', focus: 'Procedimentos sem marcas para fazer antes do dia 12.' },
+      { phase: 'Semana do Amor', days: '06 a 12', focus: 'Vouchers digitais de última hora.' },
+    ],
+    checklist: [
+      'Publicar guia de prazos seguros antes de eventos.',
+      'Disponibilizar voucher digital instantâneo.',
+    ],
+  },
+];

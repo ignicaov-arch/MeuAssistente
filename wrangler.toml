@@ -1,0 +1,16 @@
+name = "meuassistente"
+pages_build_output_dir = "dist"
+compatibility_date = "2026-03-01"
+compatibility_flags = ["nodejs_compat"]
+
+[[d1_databases]]
+binding = "DB"
+database_name = "meuassistente-db"
+database_id = "a8be449d-79ac-402b-9a21-c88c9ef6d688"
+
+[[kv_namespaces]]
+binding = "KV"
+id = "072cbb13964342e1992ba138897bbcf1"
+
+[ai]
+binding = "AI"
