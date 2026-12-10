@@ -48,9 +48,36 @@ export function LandingHero() {
         </div>
       </header>
 
-      <section className="max-w-7xl mx-auto px-4 sm:px-8 pt-12 pb-16 lg:pt-16 lg:pb-24 border-b ed-rule">
-        <div className="grid gap-10 lg:grid-cols-12 items-start">
-          <div className="lg:col-span-8 space-y-6">
+      <section className="ed-hero-stage border-b ed-rule">
+        <div className="hidden lg:block absolute inset-0 pointer-events-none z-0" aria-hidden="true">
+          <img
+            src="/images/dra-clara-hero.webp"
+            width={1344}
+            height={756}
+            fetchPriority="high"
+            loading="eager"
+            decoding="async"
+            alt="Dra. Clara Ribeiro, especialista em Harmonização Facial"
+            className="w-full h-full object-cover object-[78%_15%]"
+          />
+          <div className="ed-hero-scrim absolute inset-0" />
+        </div>
+
+        <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-8 pt-10 pb-12 lg:pt-16 lg:pb-16">
+          <div className="lg:hidden mb-6 ed-crop-frame overflow-hidden bg-[#DCDCD5] aspect-[16/10]">
+            <img
+              src="/images/dra-clara-hero.webp"
+              width={1344}
+              height={756}
+              fetchPriority="high"
+              loading="eager"
+              decoding="async"
+              alt="Dra. Clara Ribeiro, especialista em Harmonização Facial"
+              className="w-full h-full object-cover object-[76%_14%]"
+            />
+          </div>
+
+          <div className="max-w-2xl space-y-6">
             <p className="ed-mono text-xs text-[#5A5F66]">
               Harmonização Facial · Gestão Clínica · Método Validado em Consultório
             </p>
@@ -79,7 +106,7 @@ export function LandingHero() {
               . Tenha o método clínico que funciona todos os dias.
             </h1>
 
-            <p className="text-lg sm:text-xl text-[#121519]/85 leading-relaxed max-w-2xl">
+            <p className="text-lg sm:text-xl text-[#121519]/85 leading-relaxed max-w-xl">
               Construído para a rotina real da Dra. Clara Ribeiro e enxugado ao que realmente gera
               precisão na seringa, margem no caixa e constância na agenda. Sem excessos, sem telas
               complicadas: você abre e usa.
@@ -90,38 +117,32 @@ export function LandingHero() {
                 <span>Entrar direto no MeuAssistente</span>
                 <ArrowRight width={16} height={16} className="shrink-0" />
               </Link>
-              <a href="#modulos" className="ed-btn-sec !min-h-[50px] !px-5 !text-sm">
+              <a href="#modulos" className="ed-btn-sec !min-h-[50px] !px-5 !text-sm bg-[#F8F8F5]/90">
                 <span className="ed-dot" aria-hidden="true" />
                 Explorar os 4 pilares
               </a>
             </div>
           </div>
 
-          <aside className="lg:col-span-4 ed-sheet p-6 space-y-5">
-            <p className="ed-mono text-[11px] text-[#5A5F66] border-b ed-rule pb-3">
-              Nesta edição · Acesso completo em /app
-            </p>
-            <ul className="space-y-3 text-sm">
-              <li className="flex items-baseline justify-between gap-3 border-b ed-rule pb-2.5">
-                <a href="#origem" className="font-medium hover:text-[#C2261B]">A origem na bancada clínica</a>
+          <aside className="mt-12 lg:mt-14 ed-sheet p-5 sm:p-6">
+            <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4 text-sm">
+              <a href="#origem" className="flex items-baseline justify-between gap-2 border-b sm:border-b-0 lg:border-r ed-rule pb-2 sm:pb-0 lg:pr-4 hover:text-[#C2261B]">
+                <span className="font-medium">A origem na bancada</span>
                 <span className="ed-mono text-[11px] text-[#5A5F66]">p. 02</span>
-              </li>
-              <li className="flex items-baseline justify-between gap-3 border-b ed-rule pb-2.5">
-                <a href="#modulos" className="font-medium hover:text-[#C2261B]">Os 4 pilares do sistema</a>
+              </a>
+              <a href="#modulos" className="flex items-baseline justify-between gap-2 border-b sm:border-b-0 lg:border-r ed-rule pb-2 sm:pb-0 lg:pr-4 hover:text-[#C2261B]">
+                <span className="font-medium">Os 4 pilares do sistema</span>
                 <span className="ed-mono text-[11px] text-[#5A5F66]">p. 04</span>
-              </li>
-              <li className="flex items-baseline justify-between gap-3 border-b ed-rule pb-2.5">
-                <a href="#criadora" className="font-medium hover:text-[#C2261B]">Posicionamento Dra. Clara Ribeiro</a>
+              </a>
+              <a href="#criadora" className="flex items-baseline justify-between gap-2 border-b sm:border-b-0 lg:border-r ed-rule pb-2 sm:pb-0 lg:pr-4 hover:text-[#C2261B]">
+                <span className="font-medium">Dra. Clara Ribeiro</span>
                 <span className="ed-mono text-[11px] text-[#5A5F66]">p. 06</span>
-              </li>
-              <li className="flex items-baseline justify-between gap-3">
-                <Link to="/app" className="font-semibold text-[#C2261B] hover:underline">Entrar sem senha na revisão</Link>
-                <span className="ed-mono text-[11px] text-[#C2261B]">/app</span>
-              </li>
-            </ul>
-            <p className="text-xs text-[#5A5F66] leading-relaxed pt-1">
-              Da bancada clínica para a sua rotina. C.R.
-            </p>
+              </a>
+              <Link to="/app" className="flex items-baseline justify-between gap-2 font-semibold text-[#C2261B] hover:underline">
+                <span>Entrar sem senha na revisão</span>
+                <span className="ed-mono text-[11px]">/app</span>
+              </Link>
+            </div>
           </aside>
         </div>
       </section>

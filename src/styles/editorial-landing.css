@@ -166,3 +166,19 @@
   background: var(--tinta);
   flex: none;
 }
+
+.ed-hero-stage {
+  position: relative;
+  overflow: hidden;
+  background: var(--papel);
+}
+
+.ed-hero-scrim {
+  background: linear-gradient(90deg, var(--papel) 0%, var(--papel) 38%, rgba(237, 237, 233, 0.86) 56%, rgba(237, 237, 233, 0.14) 76%, rgba(237, 237, 233, 0.02) 100%);
+}
+
+.ed-crop-frame {
+  position: relative;
+  border: 1px solid var(--filete);
+  box-shadow: 0 1px 0 rgba(18, 21, 25, 0.08), 0 18px 32px -24px rgba(18, 21, 25, 0.35);
+}

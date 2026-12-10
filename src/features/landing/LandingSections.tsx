@@ -70,7 +70,24 @@ export function LandingSections() {
 
       <section id="criadora" className="max-w-7xl mx-auto px-4 sm:px-8 py-16 lg:py-24">
         <p className="ed-eyebrow ed-mono mb-6">p. 06 · Quem Assina o Método</p>
-        <div className="grid gap-8 lg:grid-cols-12 items-stretch">
+        <div className="grid gap-8 lg:grid-cols-12 items-center">
+          <figure className="lg:col-span-5 space-y-3">
+            <div className="ed-crop-frame overflow-hidden bg-[#DCDCD5] aspect-[3/4]">
+              <img
+                src="/images/dra-clara-retrato.webp"
+                width={864}
+                height={1152}
+                loading="lazy"
+                decoding="async"
+                alt="Retrato editorial da Dra. Clara Ribeiro em estúdio clínico"
+                className="w-full h-full object-cover object-top"
+              />
+            </div>
+            <figcaption className="ed-mono text-[11px] text-[#5A5F66]">
+              Dra. Clara Ribeiro · Harmonização Facial · Belo Horizonte, MG
+            </figcaption>
+          </figure>
+
           <div className="lg:col-span-7 ed-sheet p-6 sm:p-8 flex flex-col justify-between space-y-6">
             <div className="space-y-3">
               <p className="ed-mono text-xs text-[#C2261B]">
@@ -92,30 +109,30 @@ export function LandingSections() {
               traduz esse critério clínico e comercial em rotina executável.
             </p>
           </div>
+        </div>
 
-          <div className="lg:col-span-5 ed-night p-6 sm:p-8 flex flex-col justify-between space-y-6">
-            <div className="space-y-3">
-              <p className="ed-mono text-[11px] text-[#F26355]">
-                p. 08 · Acesso Direto ao Sistema
-              </p>
-              <h3 className="ed-serif text-3xl sm:text-4xl leading-tight text-[#F8F8F5]">
-                Entre e confira cada módulo por dentro.
-              </h3>
-              <p className="text-sm sm:text-base text-[#F8F8F5]/80 leading-relaxed">
-                Ambiente liberado para verificação imediata de toxina, mapa facial com foto,
-                precificação, agenda, campanhas, estúdio interno e funil de leads.
-              </p>
-            </div>
+        <div className="mt-10 ed-night p-6 sm:p-8 grid gap-6 lg:grid-cols-12 items-center">
+          <div className="lg:col-span-8 space-y-2">
+            <p className="ed-mono text-[11px] text-[#F26355]">
+              p. 08 · Acesso Direto ao Sistema
+            </p>
+            <h3 className="ed-serif text-3xl sm:text-4xl leading-tight text-[#F8F8F5]">
+              Entre e confira cada módulo por dentro.
+            </h3>
+            <p className="text-sm sm:text-base text-[#F8F8F5]/80 leading-relaxed max-w-2xl">
+              Ambiente liberado para verificação imediata de toxina, mapa facial com foto,
+              precificação, agenda, campanhas, estúdio interno e funil de leads.
+            </p>
+          </div>
 
-            <div className="space-y-3">
-              <Link to="/app" className="ed-btn-light w-full">
-                <span>Abrir o MeuAssistente agora</span>
-                <ArrowRight width={16} height={16} className="shrink-0" />
-              </Link>
-              <p className="text-[11px] text-[#F8F8F5]/60 ed-mono">
-                meuassistente.igshub.com.br/app
-              </p>
-            </div>
+          <div className="lg:col-span-4 space-y-3">
+            <Link to="/app" className="ed-btn-light w-full">
+              <span>Abrir o MeuAssistente agora</span>
+              <ArrowRight width={16} height={16} className="shrink-0" />
+            </Link>
+            <p className="text-[11px] text-[#F8F8F5]/60 ed-mono">
+              meuassistente.igshub.com.br/app
+            </p>
           </div>
         </div>
       </section>
