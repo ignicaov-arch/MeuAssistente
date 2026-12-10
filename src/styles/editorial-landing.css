@@ -182,3 +182,59 @@
   border: 1px solid var(--filete);
   box-shadow: 0 1px 0 rgba(18, 21, 25, 0.08), 0 18px 32px -24px rgba(18, 21, 25, 0.35);
 }
+
+.ed-progress-bar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: var(--vermelho);
+  transform-origin: 0 50%;
+  transform: scaleX(var(--ed-progress, 0));
+  z-index: 60;
+  pointer-events: none;
+}
+
+.ed-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.9375rem;
+}
+
+.ed-table th,
+.ed-table td {
+  padding: 14px 16px;
+  border-bottom: 1px solid var(--filete);
+  text-align: left;
+  vertical-align: top;
+}
+
+.ed-table th {
+  font-family: "IBM Plex Mono Local", ui-monospace, monospace;
+  font-size: 0.72rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--grafite);
+  background: rgba(18, 21, 25, 0.03);
+}
+
+.ed-faq-item {
+  border-bottom: 1px solid var(--filete);
+}
+
+.ed-faq-item summary {
+  list-style: none;
+  cursor: pointer;
+  padding: 18px 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  font-weight: 600;
+  color: var(--tinta);
+}
+
+.ed-faq-item summary::-webkit-details-marker {
+  display: none;
+}

@@ -1,0 +1,16 @@
+{
+  "name": "MeuAssistente",
+  "short_name": "MeuAssistente",
+  "description": "Método clínico e gestão estética por Dra. Clara Ribeiro.",
+  "start_url": "/app",
+  "display": "standalone",
+  "background_color": "#EDEDE9",
+  "theme_color": "#0F1C2E",
+  "icons": [
+    {
+      "src": "/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    }
+  ]
+}
