@@ -49,7 +49,7 @@ export function CampanhasPage() {
           </p>
         </div>
 
-        <Link to="/agenda" className="btn-primary text-sm">
+        <Link to="/app/agenda" className="btn-primary text-sm">
           <Calendar className="h-4 w-4" />
           Calendário Visual na Agenda
         </Link>

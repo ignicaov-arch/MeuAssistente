@@ -13,15 +13,15 @@ import { AumentoTicketPage } from '../features/ticket/AumentoTicketPage';
 export { PublicLeadFormPage };
 
 export const growthRoutes = [
-  <Route key="/campanhas" path="/campanhas" element={<CampanhasPage />} />,
-  <Route key="/campanhas/:slug" path="/campanhas/:slug" element={<CampanhaDetailPage />} />,
-  <Route key="/estrategias" path="/estrategias" element={<EstrategiasPage />} />,
-  <Route key="/estrategias/grupo-vip" path="/estrategias/grupo-vip" element={<GrupoVipPage />} />,
-  <Route key="/estrategias/:slug" path="/estrategias/:slug" element={<EstrategiasPage />} />,
-  <Route key="/grupo-vip" path="/grupo-vip" element={<GrupoVipPage />} />,
-  <Route key="/aumento-ticket" path="/aumento-ticket" element={<AumentoTicketPage />} />,
-  <Route key="/biblioteca" path="/biblioteca" element={<BibliotecaPage />} />,
-  <Route key="/links-confiaveis" path="/links-confiaveis" element={<LinksConfiaveisPage />} />,
-  <Route key="/suporte" path="/suporte" element={<SuportePage />} />,
-  <Route key="/leads" path="/leads" element={<LeadsPerformancePage />} />,
+  <Route key="campanhas" path="campanhas" element={<CampanhasPage />} />,
+  <Route key="campanhas/:slug" path="campanhas/:slug" element={<CampanhaDetailPage />} />,
+  <Route key="estrategias" path="estrategias" element={<EstrategiasPage />} />,
+  <Route key="estrategias/grupo-vip" path="estrategias/grupo-vip" element={<GrupoVipPage />} />,
+  <Route key="estrategias/:slug" path="estrategias/:slug" element={<EstrategiasPage />} />,
+  <Route key="grupo-vip" path="grupo-vip" element={<GrupoVipPage />} />,
+  <Route key="aumento-ticket" path="aumento-ticket" element={<AumentoTicketPage />} />,
+  <Route key="biblioteca" path="biblioteca" element={<BibliotecaPage />} />,
+  <Route key="links-confiaveis" path="links-confiaveis" element={<LinksConfiaveisPage />} />,
+  <Route key="suporte" path="suporte" element={<SuportePage />} />,
+  <Route key="leads" path="leads" element={<LeadsPerformancePage />} />,
 ];

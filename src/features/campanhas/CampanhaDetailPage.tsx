@@ -27,7 +27,7 @@ export function CampanhaDetailPage() {
         <p className="text-sm text-[var(--muted)]">
           Verifique o endereço ou retorne para a lista completa das 11 campanhas do ano.
         </p>
-        <Link to="/campanhas" className="btn-primary text-sm">
+        <Link to="/app/campanhas" className="btn-primary text-sm">
           <ArrowLeft className="h-4 w-4" />
           Voltar para Campanhas
         </Link>
@@ -50,11 +50,11 @@ export function CampanhaDetailPage() {
   return (
     <div className="space-y-6 pb-8">
       <div className="flex flex-wrap items-center justify-between gap-3">
-        <Link to="/campanhas" className="btn-secondary text-xs sm:text-sm">
+        <Link to="/app/campanhas" className="btn-secondary text-xs sm:text-sm">
           <ArrowLeft className="h-4 w-4" />
           Todas as Campanhas
         </Link>
-        <Link to="/agenda" className="btn-primary text-xs sm:text-sm">
+        <Link to="/app/agenda" className="btn-primary text-xs sm:text-sm">
           <Calendar className="h-4 w-4" />
           Abrir na Agenda
         </Link>

@@ -60,7 +60,7 @@ export function GrupoVipPage() {
     <div className="space-y-6 max-w-5xl">
       <div className="space-y-2">
         <Link
-          to="/estrategias"
+          to="/app/estrategias"
           className="inline-flex items-center gap-1.5 text-xs font-medium text-[var(--muted)] hover:text-[var(--ink)]"
         >
           <ArrowLeft className="w-3.5 h-3.5" />

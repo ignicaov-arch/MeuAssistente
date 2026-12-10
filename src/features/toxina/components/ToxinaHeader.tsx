@@ -13,7 +13,7 @@ interface ToxinaHeaderProps {
 export function ToxinaHeader({
   title,
   subtitle,
-  backTo = '/toxina',
+  backTo = '/app/toxina',
   backLabel = 'Voltar para Toxina',
   actions,
 }: ToxinaHeaderProps) {

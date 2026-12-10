@@ -16,7 +16,7 @@ export function LoginPage() {
   const [error, setError] = useState<string | null>(null);
 
   if (!loading && user) {
-    return <Navigate to="/" replace />;
+    return <Navigate to="/app" replace />;
   }
 
   const handleSubmit = async (e: FormEvent) => {
@@ -29,7 +29,7 @@ export function LoginPage() {
       } else {
         await register(name.trim(), email.trim(), password);
       }
-      navigate('/', { replace: true });
+      navigate('/app', { replace: true });
     } catch (err) {
       setError(
         err instanceof ApiError

@@ -1,5 +1,6 @@
 @import "tailwindcss";
 @import "./system-controls.css";
+@import "./editorial-landing.css";
 
 @theme {
   --font-display: 'Inter', -apple-system, BlinkMacSystemFont, 'SF Pro Display', system-ui, sans-serif;

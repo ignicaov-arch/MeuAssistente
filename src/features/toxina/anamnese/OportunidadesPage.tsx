@@ -126,7 +126,7 @@ export function OportunidadesPage() {
       <ToxinaHeader
         title="Oportunidades & Proposta de 30 Dias"
         subtitle="Cruzamento automático entre queixas da anamnese e procedimentos da clínica"
-        backTo="/toxina/anamnese"
+        backTo="/app/toxina/anamnese"
       />
       <div className="flex justify-end">
         <button type="button" onClick={handleExportPdf} className="inline-flex items-center gap-2 rounded-lg bg-teal-600 px-4 py-2 text-sm font-semibold text-white hover:bg-teal-700">

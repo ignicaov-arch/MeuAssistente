@@ -35,14 +35,14 @@ const INITIAL_STATS: DashboardStats = {
 };
 
 const QUICK_ACTIONS = [
-  { to: '/toxina', label: 'Toxina Botulínica', desc: 'Calculadora, mapa e frasco 24h', icon: Syringe },
-  { to: '/agenda', label: 'Agenda', desc: 'Atendimentos e espelho Google', icon: Calendar },
-  { to: '/pacientes', label: 'Pacientes', desc: 'Prontuário e histórico clínico', icon: Users },
-  { to: '/precificacao', label: 'Precificação', desc: 'Custo/hora e margem líquida', icon: DollarSign },
-  { to: '/fluxo-de-caixa', label: 'Fluxo de Caixa', desc: 'Entradas, saídas e meta mensal', icon: TrendingUp },
-  { to: '/campanhas', label: 'Campanhas', desc: 'Calendário estratégico anual', icon: Megaphone },
-  { to: '/aumento-ticket', label: 'Aumento de Ticket', desc: 'Combos e refinamento com IA', icon: FlaskConical },
-  { to: '/leads', label: 'Leads & Formulários', desc: 'Captação LGPD e funil', icon: UserPlus },
+  { to: '/app/toxina', label: 'Toxina Botulínica', desc: 'Calculadora, mapa e frasco 24h', icon: Syringe },
+  { to: '/app/agenda', label: 'Agenda', desc: 'Atendimentos e espelho Google', icon: Calendar },
+  { to: '/app/pacientes', label: 'Pacientes', desc: 'Prontuário e histórico clínico', icon: Users },
+  { to: '/app/precificacao', label: 'Precificação', desc: 'Custo/hora e margem líquida', icon: DollarSign },
+  { to: '/app/fluxo-de-caixa', label: 'Fluxo de Caixa', desc: 'Entradas, saídas e meta mensal', icon: TrendingUp },
+  { to: '/app/campanhas', label: 'Campanhas', desc: 'Calendário estratégico anual', icon: Megaphone },
+  { to: '/app/aumento-ticket', label: 'Aumento de Ticket', desc: 'Combos e refinamento com IA', icon: FlaskConical },
+  { to: '/app/leads', label: 'Leads & Formulários', desc: 'Captação LGPD e funil', icon: UserPlus },
 ];
 
 export function DashboardPage() {

@@ -56,13 +56,13 @@ export function ToxinaHubPage() {
       <ToxinaHeader
         title="Suíte Clínica de Toxina Botulínica"
         subtitle="17 fluxos integrados de preparo, aplicação em foto, segurança sanitária e estudo clínico."
-        backTo="/"
+        backTo="/app"
         backLabel="Voltar ao Início"
       />
 
       {needsTempLog && (
         <Link
-          to="/toxina/geladeira"
+          to="/app/toxina/geladeira"
           className="flex items-center justify-between gap-3 rounded-2xl border border-amber-300/80 bg-amber-50/90 px-4 py-3 text-xs sm:text-sm text-amber-950 hover:bg-amber-100/80 transition"
         >
           <span className="inline-flex items-center gap-2 font-medium">

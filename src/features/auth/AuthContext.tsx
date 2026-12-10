@@ -8,6 +8,9 @@ import {
 } from 'react';
 import { apiFetch } from '../../lib/api-client';
 
+const viteEnv = (import.meta as { env?: Record<string, string | undefined> }).env;
+export const OPEN_ACCESS_MODE = viteEnv?.VITE_OPEN_ACCESS !== 'false';
+
 export interface AuthUser {
   id: string;
   email: string;
@@ -23,6 +26,7 @@ interface AuthContextValue {
   register: (name: string, email: string, password: string) => Promise<void>;
   logout: () => Promise<void>;
   refreshUser: () => Promise<void>;
+  enterPreviewSession: () => Promise<AuthUser | null>;
 }
 
 const AuthContext = createContext<AuthContextValue | null>(null);
@@ -31,16 +35,32 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   const [user, setUser] = useState<AuthUser | null>(null);
   const [loading, setLoading] = useState(true);
 
+  const enterPreviewSession = useCallback(async (): Promise<AuthUser | null> => {
+    try {
+      const data = await apiFetch<{ user: AuthUser }>('/api/auth/preview-session', {
+        method: 'POST',
+      });
+      setUser(data.user);
+      return data.user;
+    } catch {
+      return null;
+    }
+  }, []);
+
   const refreshUser = useCallback(async () => {
     try {
       const data = await apiFetch<{ user: AuthUser }>('/api/auth/me');
       setUser(data.user);
     } catch {
-      setUser(null);
+      if (OPEN_ACCESS_MODE && typeof window !== 'undefined' && window.location.pathname.startsWith('/app')) {
+        await enterPreviewSession();
+      } else {
+        setUser(null);
+      }
     } finally {
       setLoading(false);
     }
-  }, []);
+  }, [enterPreviewSession]);
 
   useEffect(() => {
     void refreshUser();
@@ -75,7 +95,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
 
   return (
     <AuthContext.Provider
-      value={{ user, loading, login, register, logout, refreshUser }}
+      value={{ user, loading, login, register, logout, refreshUser, enterPreviewSession }}
     >
       {children}
     </AuthContext.Provider>

@@ -1,0 +1,167 @@
+@font-face {
+  font-family: "Gloock Local";
+  src: url("/fonts/gloock-latin.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Schibsted Grotesk Local";
+  src: url("/fonts/schibsted-grotesk-latin.woff2") format("woff2");
+  font-weight: 400 800;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "IBM Plex Mono Local";
+  src: url("/fonts/ibm-plex-mono-400-latin.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "IBM Plex Mono Local";
+  src: url("/fonts/ibm-plex-mono-500-latin.woff2") format("woff2");
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+
+.editorial-lp {
+  --papel: #EDEDE9;
+  --prova: #DCDCD5;
+  --folha: #F8F8F5;
+  --tinta: #121519;
+  --grafite: #5A5F66;
+  --noite: #0F1C2E;
+  --vermelho: #C2261B;
+  --vermelho-noite: #F26355;
+  --filete: rgba(18, 21, 25, 0.18);
+  --filete-noite: rgba(237, 237, 233, 0.16);
+  background: var(--papel);
+  color: var(--tinta);
+  font-family: "Schibsted Grotesk Local", system-ui, sans-serif;
+  min-height: 100vh;
+}
+
+.ed-serif {
+  font-family: "Gloock Local", Georgia, serif;
+  font-weight: 400;
+  letter-spacing: -0.015em;
+}
+
+.ed-mono {
+  font-family: "IBM Plex Mono Local", ui-monospace, monospace;
+  font-weight: 400;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+.ed-strip {
+  background: var(--noite);
+  color: var(--papel);
+}
+
+.ed-dot {
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  background: var(--vermelho);
+  flex: none;
+}
+
+.ed-btn {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  min-height: 50px;
+  padding: 10px 22px;
+  background: var(--vermelho);
+  color: var(--folha);
+  font-weight: 600;
+  font-size: 15px;
+  text-decoration: none;
+  overflow: hidden;
+  isolation: isolate;
+  transition: background-color 0.25s ease, color 0.25s ease;
+}
+
+.ed-btn:hover {
+  background: var(--tinta);
+  color: var(--folha);
+}
+
+.ed-btn-light {
+  display: inline-flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  min-height: 50px;
+  padding: 10px 24px;
+  background: var(--folha);
+  color: var(--noite);
+  font-weight: 600;
+  font-size: 15px;
+  text-decoration: none;
+  transition: background-color 0.25s ease, color 0.25s ease;
+}
+
+.ed-btn-light:hover {
+  background: var(--vermelho-noite);
+  color: var(--folha);
+}
+
+.ed-btn-sec {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  min-height: 38px;
+  padding: 0 14px;
+  border: 1px solid var(--tinta);
+  color: var(--tinta);
+  font-size: 13px;
+  font-weight: 600;
+  text-decoration: none;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.ed-btn-sec:hover {
+  background: var(--tinta);
+  color: var(--papel);
+}
+
+.ed-sheet {
+  background: var(--folha);
+  border: 1px solid var(--filete);
+  box-shadow: 0 1px 0 rgba(18, 21, 25, 0.08), 0 18px 32px -24px rgba(18, 21, 25, 0.35);
+}
+
+.ed-rule {
+  border-color: var(--filete);
+}
+
+.ed-night {
+  background: var(--noite);
+  color: var(--folha);
+}
+
+.ed-eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 12px;
+  color: var(--grafite);
+}
+
+.ed-eyebrow::before {
+  content: "";
+  width: 28px;
+  height: 1px;
+  background: var(--tinta);
+  flex: none;
+}

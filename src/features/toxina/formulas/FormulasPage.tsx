@@ -37,7 +37,7 @@ export function FormulasPage() {
       <ToxinaHeader
         title="Fórmulas & Suplementação Clínica"
         subtitle="Protocolos coadjuvantes Zinco + Fitase e Munapsys + Tensine com receituário em PDF"
-        backTo="/toxina"
+        backTo="/app/toxina"
       />
 
       <div className="grid gap-5 md:grid-cols-2">

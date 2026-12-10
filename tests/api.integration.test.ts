@@ -199,4 +199,28 @@ describe('API Integration & Zero-Trust Request Specs (Real D1 SQLite)', () => {
     );
     expect(exportRes.status).toBe(200);
   });
+
+  it('creates an open-preview session when enabled and blocks when disabled', async () => {
+    const previewRes = await app.fetch(
+      new Request('https://app.test/api/auth/preview-session', { method: 'POST' }),
+      ctx.env,
+    );
+    expect(previewRes.status).toBe(200);
+    const cookie = previewRes.headers.get('set-cookie')?.split(';')[0] ?? '';
+    expect(cookie).toContain('__Host-session=');
+
+    const meRes = await app.fetch(
+      new Request('https://app.test/api/auth/me', { headers: { cookie } }),
+      ctx.env,
+    );
+    expect(meRes.status).toBe(200);
+    const me = (await meRes.json()) as { user: { name: string } };
+    expect(me.user.name).toBe('Dra. Clara Ribeiro');
+
+    const blockedRes = await app.fetch(
+      new Request('https://app.test/api/auth/preview-session', { method: 'POST' }),
+      { ...ctx.env, ALLOW_OPEN_PREVIEW: 'false' },
+    );
+    expect(blockedRes.status).toBe(403);
+  });
 });

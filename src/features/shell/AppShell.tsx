@@ -17,7 +17,7 @@ export function AppShell() {
 
       <div className="flex-1 min-w-0 flex flex-col">
         <header className="lg:hidden sticky top-0 z-30 bg-white/90 backdrop-blur-md border-b border-[var(--hairline)] px-4 h-14 flex items-center justify-between">
-          <Link to="/" className="flex items-center gap-2">
+          <Link to="/app" className="flex items-center gap-2">
             <BrandLogo size={32} />
             <span className="font-display text-xl font-semibold tracking-tight">
               MeuAssistente
@@ -25,7 +25,7 @@ export function AppShell() {
           </Link>
           <div className="flex items-center gap-2">
             <Link
-              to="/perfil"
+              to="/app/perfil"
               aria-label="Perfil"
               className="w-9 h-9 rounded-full bg-[var(--bg)] border border-[var(--hairline)] flex items-center justify-center text-[var(--ink)]"
             >

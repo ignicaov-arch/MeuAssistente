@@ -1,0 +1,130 @@
+import { Link } from 'react-router-dom';
+import { ArrowRight } from 'lucide-react';
+import { BrandLogo } from '../../components/BrandLogo';
+
+export function LandingHero() {
+  return (
+    <>
+      <div className="ed-strip">
+        <div className="max-w-7xl mx-auto px-4 sm:px-8 h-9 flex items-center justify-between gap-4 text-[11px] ed-mono">
+          <p className="flex items-center gap-2.5 truncate">
+            <span className="ed-dot" aria-hidden="true" />
+            <span>MeuAssistente · Edição Clínica por Dra. Clara Ribeiro</span>
+          </p>
+          <p className="hidden sm:flex items-center gap-5 shrink-0">
+            <span>Acesso Aberto para Conferência</span>
+            <Link to="/app" className="underline underline-offset-4 hover:text-white">
+              Entrar no App
+            </Link>
+          </p>
+        </div>
+      </div>
+
+      <header className="border-b ed-rule">
+        <div className="max-w-7xl mx-auto px-4 sm:px-8 h-16 flex items-center justify-between gap-4">
+          <Link to="/" className="flex items-center gap-2.5">
+            <BrandLogo size={32} />
+            <span className="ed-serif text-xl tracking-tight text-[#121519]">
+              MeuAssistente
+            </span>
+          </Link>
+
+          <nav className="hidden md:flex items-center gap-7 text-sm font-medium text-[#121519]">
+            <a href="#origem" className="hover:text-[#C2261B] transition-colors">A Origem</a>
+            <a href="#modulos" className="hover:text-[#C2261B] transition-colors">O App</a>
+            <a href="#criadora" className="hover:text-[#C2261B] transition-colors">Dra. Clara</a>
+          </nav>
+
+          <div className="flex items-center gap-2.5">
+            <Link to="/f/diagnostico" className="hidden sm:inline-flex ed-btn-sec">
+              <span className="ed-dot" aria-hidden="true" />
+              Diagnóstico
+            </Link>
+            <Link to="/app" className="ed-btn !min-h-[40px] !py-2 !px-4 !text-sm">
+              <span>Acessar o App</span>
+              <ArrowRight width={15} height={15} className="shrink-0" />
+            </Link>
+          </div>
+        </div>
+      </header>
+
+      <section className="max-w-7xl mx-auto px-4 sm:px-8 pt-12 pb-16 lg:pt-16 lg:pb-24 border-b ed-rule">
+        <div className="grid gap-10 lg:grid-cols-12 items-start">
+          <div className="lg:col-span-8 space-y-6">
+            <p className="ed-mono text-xs text-[#5A5F66]">
+              Harmonização Facial · Gestão Clínica · Método Validado em Consultório
+            </p>
+
+            <h1 className="ed-serif text-4xl sm:text-5xl lg:text-[64px] leading-[1.03] text-[#121519]">
+              Chega de improvisar em{' '}
+              <span className="relative inline-block">
+                <span className="text-[#5A5F66]">planilhas soltas</span>
+                <svg
+                  width={340}
+                  height={16}
+                  viewBox="0 0 340 16"
+                  preserveAspectRatio="none"
+                  aria-hidden="true"
+                  className="absolute left-0 right-0 top-1/2 -translate-y-1/2 w-full h-3 text-[#C2261B] pointer-events-none"
+                >
+                  <path
+                    d="M3 9.6C40 6.2 74 11.4 118 8.4c44-3 82-4.8 126-1.6 34 2.4 62 2.2 93-.6"
+                    fill="none"
+                    stroke="currentColor"
+                    strokeWidth="4"
+                    strokeLinecap="round"
+                  />
+                </svg>
+              </span>
+              . Tenha o método clínico que funciona todos os dias.
+            </h1>
+
+            <p className="text-lg sm:text-xl text-[#121519]/85 leading-relaxed max-w-2xl">
+              Construído para a rotina real da Dra. Clara Ribeiro e enxugado ao que realmente gera
+              precisão na seringa, margem no caixa e constância na agenda. Sem excessos, sem telas
+              complicadas: você abre e usa.
+            </p>
+
+            <div className="flex flex-wrap items-center gap-3 pt-2">
+              <Link to="/app" className="ed-btn">
+                <span>Entrar direto no MeuAssistente</span>
+                <ArrowRight width={16} height={16} className="shrink-0" />
+              </Link>
+              <a href="#modulos" className="ed-btn-sec !min-h-[50px] !px-5 !text-sm">
+                <span className="ed-dot" aria-hidden="true" />
+                Explorar os 4 pilares
+              </a>
+            </div>
+          </div>
+
+          <aside className="lg:col-span-4 ed-sheet p-6 space-y-5">
+            <p className="ed-mono text-[11px] text-[#5A5F66] border-b ed-rule pb-3">
+              Nesta edição · Acesso completo em /app
+            </p>
+            <ul className="space-y-3 text-sm">
+              <li className="flex items-baseline justify-between gap-3 border-b ed-rule pb-2.5">
+                <a href="#origem" className="font-medium hover:text-[#C2261B]">A origem na bancada clínica</a>
+                <span className="ed-mono text-[11px] text-[#5A5F66]">p. 02</span>
+              </li>
+              <li className="flex items-baseline justify-between gap-3 border-b ed-rule pb-2.5">
+                <a href="#modulos" className="font-medium hover:text-[#C2261B]">Os 4 pilares do sistema</a>
+                <span className="ed-mono text-[11px] text-[#5A5F66]">p. 04</span>
+              </li>
+              <li className="flex items-baseline justify-between gap-3 border-b ed-rule pb-2.5">
+                <a href="#criadora" className="font-medium hover:text-[#C2261B]">Posicionamento Dra. Clara Ribeiro</a>
+                <span className="ed-mono text-[11px] text-[#5A5F66]">p. 06</span>
+              </li>
+              <li className="flex items-baseline justify-between gap-3">
+                <Link to="/app" className="font-semibold text-[#C2261B] hover:underline">Entrar sem senha na revisão</Link>
+                <span className="ed-mono text-[11px] text-[#C2261B]">/app</span>
+              </li>
+            </ul>
+            <p className="text-xs text-[#5A5F66] leading-relaxed pt-1">
+              Da bancada clínica para a sua rotina. C.R.
+            </p>
+          </aside>
+        </div>
+      </section>
+    </>
+  );
+}

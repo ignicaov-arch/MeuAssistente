@@ -5,6 +5,7 @@ import { clinicRoutes } from './routes/clinic.routes.ts';
 import { toxinaRoutes } from './routes/toxina.routes.ts';
 import { growthRoutes } from './routes/growth.routes.ts';
 import { leadsRoutes } from './routes/leads.routes.ts';
+import { previewRoutes } from './routes/preview.routes.ts';
 
 type AppEnv = { Bindings: Env; Variables: { user: AuthUser } };
 
@@ -35,6 +36,7 @@ app.route('/', clinicRoutes);
 app.route('/', toxinaRoutes);
 app.route('/', growthRoutes);
 app.route('/', leadsRoutes);
+app.route('/', previewRoutes);
 
 app.notFound((c) => c.json({ error: 'Endpoint não encontrado' }, 404));
 

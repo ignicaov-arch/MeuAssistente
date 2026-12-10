@@ -28,7 +28,7 @@ export function EstrategiasPage() {
           </h1>
         </div>
 
-        <Link to="/estrategias/grupo-vip" className="btn-gold !min-h-[40px] text-xs sm:text-sm">
+        <Link to="/app/estrategias/grupo-vip" className="btn-gold !min-h-[40px] text-xs sm:text-sm">
           <Crown className="w-4 h-4" />
           <span>Grupo VIP 70/30</span>
           <ArrowRight className="w-3.5 h-3.5" />

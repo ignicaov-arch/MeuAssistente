@@ -157,7 +157,7 @@ export function LinksConfiaveisPage() {
               onCancelEdit={() => setEditingId(null)}
               onSaveEdit={() => void handleSaveEdit(item.id)}
               onDelete={() => void handleDelete(item.id)}
-              onReportBroken={() => navigate(`/suporte?${new URLSearchParams({ brokenLinkId: item.id, title: item.title }).toString()}`)}
+              onReportBroken={() => navigate(`/app/suporte?${new URLSearchParams({ brokenLinkId: item.id, title: item.title }).toString()}`)}
             />
           ))}
         </div>

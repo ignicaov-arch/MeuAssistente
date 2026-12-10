@@ -4,6 +4,7 @@ export interface Env {
   AI?: Ai;
   STORAGE?: R2Bucket;
   JWT_SECRET: string;
+  ALLOW_OPEN_PREVIEW?: string;
 }
 
 export interface AuthUser {

@@ -48,7 +48,7 @@ export function EstrategiasTabsView({ activeSlug }: { activeSlug: StrategyTabSlu
               <p className="text-xs text-[var(--muted)]">Personalize seu cupom e arte da urna diretamente na Biblioteca & Estúdio.</p>
             </div>
           </div>
-          <Link to="/biblioteca" className="btn-primary !min-h-[38px] text-xs">
+          <Link to="/app/biblioteca" className="btn-primary !min-h-[38px] text-xs">
             Abrir Estúdio de Cupom
             <ArrowRight className="w-3.5 h-3.5" />
           </Link>

@@ -124,7 +124,7 @@ export function AnamneseWizardPage() {
           { heading: 'Oportunidades Mapeadas', lines: alerts.opportunities },
         ],
       });
-      navigate(`/toxina/anamnese/oportunidades?anamneseId=${res.id}`, {
+      navigate(`/app/toxina/anamnese/oportunidades?anamneseId=${res.id}`, {
         state: { anamnesis: { id: res.id, patient_name: data.patientName.trim(), payload_json: payloadJson, alerts_json: alertsJson, opportunities_json: opportunitiesJson, image_social_authorized: data.imageSocialAuthorized ? 1 : 0, created_at: new Date().toISOString() } },
       });
     } catch (errSave) {
@@ -138,7 +138,7 @@ export function AnamneseWizardPage() {
 
   return (
     <div className="mx-auto max-w-3xl space-y-6 p-4 sm:p-6">
-      <ToxinaHeader title="Ficha de Anamnese (11 Etapas)" subtitle={`Etapa ${step} de 11 - ${STEP_TITLES[step - 1]}`} backTo="/toxina/anamnese" />
+      <ToxinaHeader title="Ficha de Anamnese (11 Etapas)" subtitle={`Etapa ${step} de 11 - ${STEP_TITLES[step - 1]}`} backTo="/app/toxina/anamnese" />
       <div className="space-y-2 rounded-xl border border-slate-200 bg-white p-4">
         <div className="flex items-center justify-between text-xs font-semibold text-slate-600">
           <span>{STEP_TITLES[step - 1]}</span>

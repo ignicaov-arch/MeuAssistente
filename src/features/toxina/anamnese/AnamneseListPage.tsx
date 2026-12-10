@@ -74,7 +74,7 @@ export function AnamneseListPage() {
       <ToxinaHeader
         title="Anamnese Clínica (11 Etapas)"
         subtitle="Triagem de contraindicações, termo LGPD e mapeamento de oportunidades"
-        backTo="/toxina"
+        backTo="/app/toxina"
       />
 
       <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
@@ -89,7 +89,7 @@ export function AnamneseListPage() {
           />
         </div>
         <Link
-          to="/toxina/anamnese/ficha"
+          to="/app/toxina/anamnese/ficha"
           className="inline-flex shrink-0 items-center justify-center gap-2 rounded-lg bg-teal-600 px-4 py-2.5 text-sm font-semibold text-white hover:bg-teal-700"
         >
           <Plus className="h-4 w-4" />
@@ -115,7 +115,7 @@ export function AnamneseListPage() {
             Inicie uma nova ficha em 11 etapas para avaliar riscos e oportunidades.
           </p>
           <Link
-            to="/toxina/anamnese/ficha"
+            to="/app/toxina/anamnese/ficha"
             className="mt-4 inline-flex items-center gap-2 rounded-lg bg-teal-600 px-4 py-2 text-sm font-semibold text-white hover:bg-teal-700"
           >
             <Plus className="h-4 w-4" />

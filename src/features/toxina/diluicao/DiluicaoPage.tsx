@@ -33,7 +33,7 @@ export function DiluicaoPage() {
 
   const handleRegisterVial = () => {
     const salineMl = selectedDilution === 'seca' ? secaMl : molhadaMl;
-    navigate('/toxina/frasco-aberto', {
+    navigate('/app/toxina/frasco-aberto', {
       state: {
         brand,
         vialUnits,

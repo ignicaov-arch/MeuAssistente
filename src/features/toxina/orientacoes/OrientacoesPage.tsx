@@ -87,7 +87,7 @@ export function OrientacoesPage() {
       <ToxinaHeader
         title="Orientações Pós-Procedimento"
         subtitle="Checklist editável, agenda de retorno e lembretes para a paciente"
-        backTo="/toxina"
+        backTo="/app/toxina"
       />
       <div className="flex justify-end">
         <button type="button" onClick={() => setItems([...POST_CARE_INSTRUCTIONS])} className="inline-flex items-center gap-1.5 rounded-lg border border-slate-200 bg-white px-3 py-2 text-xs font-semibold text-slate-700 hover:bg-slate-50">
