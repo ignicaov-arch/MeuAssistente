@@ -111,7 +111,7 @@ export function AntesDepoisPage() {
 
       <div className="mt-5 overflow-hidden rounded-2xl border border-stone-200 bg-white p-4">
         <div className="mb-2 flex items-center gap-2 text-xs font-medium text-stone-600">
-          <Camera className="h-4 w-4 text-rose-700" aria-hidden="true" />
+          <Camera className="h-4 w-4 text-neutral-900" aria-hidden="true" />
           <span>Pré-visualização em Canvas HTML5 (100% local)</span>
         </div>
         <canvas ref={canvasRef} width={960} height={520} className="w-full rounded-xl border border-stone-200" />
@@ -119,11 +119,11 @@ export function AntesDepoisPage() {
 
       <div className="mt-5 space-y-4 rounded-2xl border border-amber-200 bg-amber-50/70 p-4">
         <label className="flex cursor-pointer items-center gap-2.5 text-sm font-medium text-stone-900">
-          <input type="checkbox" checked={lgpdChecked} onChange={(e) => setLgpdChecked(e.target.checked)} className="h-4 w-4 rounded border-stone-300 text-rose-700" />
+          <input type="checkbox" checked={lgpdChecked} onChange={(e) => setLgpdChecked(e.target.checked)} className="h-4 w-4 rounded border-stone-300 text-neutral-900" />
           <span>Conferi a autorização de uso de imagem</span>
         </label>
         <div className="flex flex-wrap gap-2">
-          <button type="button" disabled={!canExport} onClick={() => downloadImage('image/png', 'png')} className="inline-flex items-center gap-1.5 rounded-xl bg-rose-700 px-4 py-2 text-sm font-medium text-white disabled:opacity-40">
+          <button type="button" disabled={!canExport} onClick={() => downloadImage('image/png', 'png')} className="inline-flex items-center gap-1.5 rounded-xl bg-neutral-900 px-4 py-2 text-sm font-medium text-white disabled:opacity-40">
             {canExport ? <Download className="h-4 w-4" aria-hidden="true" /> : <Lock className="h-4 w-4" aria-hidden="true" />} Exportar PNG
           </button>
           <button type="button" disabled={!canExport} onClick={() => downloadImage('image/jpeg', 'jpg')} className="inline-flex items-center gap-1.5 rounded-xl bg-stone-900 px-4 py-2 text-sm font-medium text-white disabled:opacity-40">

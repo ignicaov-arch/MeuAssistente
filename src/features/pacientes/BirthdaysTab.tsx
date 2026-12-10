@@ -1,5 +1,6 @@
 import { useMemo, useState } from 'react';
 import { Cake, Check, Copy, MessageCircle } from 'lucide-react';
+import { AppleSelect } from '../../components/AppleSelect';
 import { SALES_SCRIPTS } from '../../data/scripts-sales';
 import { formatDateBr, normalizeWaPhone } from '../agenda/agenda-types';
 import type { PatientRecord } from './PatientFormModal';
@@ -69,16 +70,14 @@ export function BirthdaysTab({ patients }: BirthdaysTabProps) {
         </div>
 
         <div className="flex flex-wrap items-center gap-2">
-          <select
-            value={selectedMonth}
-            onChange={(e) => setSelectedMonth(Number(e.target.value))}
-            className="ui-input !min-h-[40px] w-44 text-base"
-            aria-label="Mês de aniversário"
-          >
-            {MONTHS.map((label, idx) => (
-              <option key={label} value={idx + 1}>{label}</option>
-            ))}
-          </select>
+          <AppleSelect
+            value={String(selectedMonth)}
+            onChange={(v) => setSelectedMonth(Number(v))}
+            size="compact"
+            className="w-44"
+            ariaLabel="Mês de aniversário"
+            options={MONTHS.map((label, idx) => ({ value: String(idx + 1), label }))}
+          />
           <button type="button" onClick={() => void copyGroupScript()} className="btn-secondary !min-h-[40px] text-xs">
             {copiedGroup ? <Check width={14} height={14} /> : <Copy width={14} height={14} />}
             {copiedGroup ? 'Script Grupo Copiado' : 'Copiar Script Grupo VIP'}

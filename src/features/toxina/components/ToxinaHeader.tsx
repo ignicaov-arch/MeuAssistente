@@ -18,11 +18,11 @@ export function ToxinaHeader({
   actions,
 }: ToxinaHeaderProps) {
   return (
-    <header className="mb-6 flex flex-col gap-3 border-b border-rose-200/70 pb-4 sm:flex-row sm:items-center sm:justify-between">
+    <header className="mb-6 flex flex-col gap-3 border-b border-neutral-200/70 pb-4 sm:flex-row sm:items-center sm:justify-between">
       <div className="space-y-1">
         <Link
           to={backTo}
-          className="inline-flex items-center gap-1.5 text-xs font-medium text-rose-700 hover:text-rose-900"
+          className="inline-flex items-center gap-1.5 text-xs font-medium text-neutral-900 hover:text-neutral-900"
         >
           <ArrowLeft className="h-3.5 w-3.5" aria-hidden="true" />
           <span>{backLabel}</span>

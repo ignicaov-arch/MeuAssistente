@@ -1,6 +1,7 @@
 import { useEffect, useState, type FormEvent } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { Plus } from 'lucide-react';
+import { AppleSelect } from '../../components/AppleSelect';
 import { apiFetch } from '../../lib/api-client';
 import { TRUSTED_LINKS_SEED } from '../../data/trusted-links-seed';
 import { LinkCard, type TrustedLink } from './LinkCard';
@@ -107,13 +108,15 @@ export function LinksConfiaveisPage() {
         </button>
       </div>
 
-      {error && <div className="rounded-xl border border-rose-200 bg-rose-50 px-4 py-3 text-sm text-rose-800">{error}</div>}
+      {error && <div className="rounded-xl border border-neutral-200 bg-neutral-100 px-4 py-3 text-sm text-neutral-900">{error}</div>}
 
       {showAdd && (
         <form onSubmit={handleCreate} className="glass-card p-5 grid gap-3 sm:grid-cols-2">
-          <select value={form.category} onChange={(e) => setForm({ ...form, category: e.target.value })} className="ui-input text-base">
-            {CATEGORIES.map((cat) => <option key={cat} value={cat}>{cat}</option>)}
-          </select>
+          <AppleSelect
+            value={form.category}
+            onChange={(v) => setForm({ ...form, category: v })}
+            options={CATEGORIES.map((cat) => ({ value: cat, label: cat }))}
+          />
           <input required placeholder="Nome do produto ou insumo" value={form.title} onChange={(e) => setForm({ ...form, title: e.target.value })} className="ui-input text-base" />
           <input required type="url" placeholder="https://shopee.com.br/..." value={form.url} onChange={(e) => setForm({ ...form, url: e.target.value })} className="ui-input text-base" />
           <input placeholder="Selo (ex: Shopee Oficial)" value={form.badge} onChange={(e) => setForm({ ...form, badge: e.target.value })} className="ui-input text-base" />

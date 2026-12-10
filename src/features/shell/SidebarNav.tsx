@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { Link, useLocation } from 'react-router-dom';
-import { ChevronDown, ChevronRight, LogOut, Sparkles } from 'lucide-react';
+import { ChevronDown, ChevronRight, LogOut } from 'lucide-react';
+import { BrandLogo } from '../../components/BrandLogo';
 import { useAuth } from '../auth/AuthContext';
 import { isPillarActive, NAV_PILLARS } from './nav-config';
 
@@ -16,9 +17,7 @@ export function SidebarNav() {
   return (
     <aside className="hidden lg:flex lg:flex-col w-64 shrink-0 border-r border-[var(--hairline)] bg-[var(--surface)] h-screen sticky top-0 self-start overflow-hidden">
       <div className="px-5 py-5 border-b border-[var(--hairline)] flex items-center gap-2.5 shrink-0">
-        <div className="w-9 h-9 rounded-xl bg-[var(--blush)] text-white flex items-center justify-center">
-          <Sparkles width={18} height={18} className="shrink-0" />
-        </div>
+        <BrandLogo size={36} />
         <div className="min-w-0">
           <p className="font-display text-xl font-semibold leading-none text-[var(--ink)]">
             MeuAssistente

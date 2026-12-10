@@ -124,7 +124,7 @@ export function SuportePage() {
         </button>
       </div>
 
-      {error && <div className="rounded-xl border border-rose-200 bg-rose-50 px-4 py-3 text-sm text-rose-800">{error}</div>}
+      {error && <div className="rounded-xl border border-neutral-200 bg-neutral-100 px-4 py-3 text-sm text-neutral-900">{error}</div>}
       {showNew && <NewTicketForm form={form} onChange={setForm} onSubmit={handleCreateTicket} />}
 
       <div className="flex flex-wrap gap-2">

@@ -67,7 +67,7 @@ export function LinkCard({
             <button type="button" onClick={onStartEdit} aria-label="Editar URL" className="p-1.5 rounded-lg text-[var(--muted)] hover:bg-[var(--bg)]">
               <Pencil width={14} height={14} />
             </button>
-            <button type="button" onClick={onDelete} aria-label="Excluir link" className="p-1.5 rounded-lg text-rose-600 hover:bg-rose-50">
+            <button type="button" onClick={onDelete} aria-label="Excluir link" className="p-1.5 rounded-lg text-red-600 hover:bg-neutral-100">
               <Trash2 width={14} height={14} />
             </button>
           </div>

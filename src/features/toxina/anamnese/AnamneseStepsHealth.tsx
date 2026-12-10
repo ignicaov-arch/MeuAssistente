@@ -1,3 +1,4 @@
+import { AppleSelect } from '../../../components/AppleSelect';
 import type { AnamneseAnswers } from '../../../domain/anamnese-alerts';
 
 export interface AnamneseFormData extends AnamneseAnswers {
@@ -156,11 +157,15 @@ export function AnamneseStepsHealth({ step, data, onChange }: { step: number; da
       <YesNo label="Espera resultado definitivo/permanente ou paralisia total sem manutenção?" value={data.unrealisticExpectations} onToggle={(v) => onChange({ unrealisticExpectations: v })} />
       <div>
         <label className="mb-1 block text-xs font-semibold text-slate-700">Perfil de investimento desejado</label>
-        <select value={data.budgetTier ?? 'Intermediário'} onChange={(e) => onChange({ budgetTier: e.target.value })} className="w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-base">
-          <option value="Essencial">Essencial (foco na queixa principal)</option>
-          <option value="Intermediário">Intermediário (protocolo combinado)</option>
-          <option value="Completo">Completo (plano 30 dias full face)</option>
-        </select>
+        <AppleSelect
+          value={data.budgetTier ?? 'Intermediário'}
+          onChange={(v) => onChange({ budgetTier: v })}
+          options={[
+            { value: 'Essencial', label: 'Essencial (foco na queixa principal)' },
+            { value: 'Intermediário', label: 'Intermediário (protocolo combinado)' },
+            { value: 'Completo', label: 'Completo (plano 30 dias full face)' },
+          ]}
+        />
       </div>
       <textarea rows={3} value={data.expectationsNotes} onChange={(e) => onChange({ expectationsNotes: e.target.value })} placeholder="Alinhamento de expectativas..." className="w-full rounded-lg border border-slate-300 p-2.5 text-base" />
     </div>

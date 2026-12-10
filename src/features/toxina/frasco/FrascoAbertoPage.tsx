@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import { useLocation } from 'react-router-dom';
 import { Clock, FlaskConical, Plus, Trash2 } from 'lucide-react';
+import { AppleSelect } from '../../../components/AppleSelect';
 import { TOXINA_BRANDS, getBrandConfig, getSalineVolumeMl, getStandardYield, type DilutionMode, type ToxinaBrand } from '../../../domain/toxina-calc';
 import { ToxinaHeader } from '../components/ToxinaHeader';
 
@@ -92,21 +93,30 @@ export function FrascoAbertoPage() {
 
       <div className="grid gap-6 lg:grid-cols-12">
         <form onSubmit={handleOpenVial} className="space-y-4 rounded-2xl border border-stone-200 bg-white p-5 shadow-xs lg:col-span-4">
-          <div className="flex items-center gap-2 text-rose-900"><FlaskConical className="h-5 w-5" /><h2 className="font-serif text-lg font-semibold">Abrir Novo Frasco</h2></div>
-          <select value={brand} onChange={(e) => { const next = e.target.value as ToxinaBrand; setBrand(next); setVialUnits(getBrandConfig(next).vials[0]); }} className="w-full rounded-xl border border-stone-300 px-3 py-2 text-base">
-            {TOXINA_BRANDS.map((b) => <option key={b.brand} value={b.brand}>{b.brand}</option>)}
-          </select>
+          <div className="flex items-center gap-2 text-neutral-900"><FlaskConical className="h-5 w-5" /><h2 className="font-serif text-lg font-semibold">Abrir Novo Frasco</h2></div>
+          <AppleSelect
+            value={brand}
+            onChange={(v) => { const next = v as ToxinaBrand; setBrand(next); setVialUnits(getBrandConfig(next).vials[0]); }}
+            options={TOXINA_BRANDS.map((b) => ({ value: b.brand, label: b.brand }))}
+          />
           <div className="grid grid-cols-2 gap-2">
-            <select value={vialUnits} onChange={(e) => setVialUnits(Number(e.target.value))} className="rounded-xl border border-stone-300 px-3 py-2 text-base">
-              {brandConfig.vials.map((v) => <option key={v} value={v}>{v}U</option>)}
-            </select>
-            <select value={dilution} onChange={(e) => setDilution(e.target.value as DilutionMode)} className="rounded-xl border border-stone-300 px-3 py-2 text-base">
-              <option value="seca">Seca (100U/mL)</option><option value="molhada">Molhada (50U/mL)</option>
-            </select>
+            <AppleSelect
+              value={String(vialUnits)}
+              onChange={(v) => setVialUnits(Number(v))}
+              options={brandConfig.vials.map((v) => ({ value: String(v), label: `${v}U` }))}
+            />
+            <AppleSelect
+              value={dilution}
+              onChange={(v) => setDilution(v as DilutionMode)}
+              options={[
+                { value: 'seca', label: 'Seca (100U/mL)' },
+                { value: 'molhada', label: 'Molhada (50U/mL)' },
+              ]}
+            />
           </div>
           <input type="text" placeholder="Lote (opcional)" value={batchCode} onChange={(e) => setBatchCode(e.target.value)} className="w-full rounded-xl border border-stone-300 px-3 py-2 text-base" />
           <input type="text" placeholder="Validade (opcional)" value={expiryLabel} onChange={(e) => setExpiryLabel(e.target.value)} className="w-full rounded-xl border border-stone-300 px-3 py-2 text-base" />
-          <button type="submit" className="inline-flex w-full items-center justify-center gap-1.5 rounded-xl bg-rose-700 px-4 py-2.5 text-sm font-semibold text-white hover:bg-rose-800"><Plus className="h-4 w-4" /> Iniciar contagem de 24h</button>
+          <button type="submit" className="inline-flex w-full items-center justify-center gap-1.5 rounded-xl bg-neutral-900 px-4 py-2.5 text-sm font-semibold text-white hover:bg-neutral-800"><Plus className="h-4 w-4" /> Iniciar contagem de 24h</button>
         </form>
 
         <section className="space-y-4 lg:col-span-8">
@@ -130,7 +140,7 @@ export function FrascoAbertoPage() {
                 </div>
                 <div>
                   <div className="mb-1 flex justify-between text-xs font-medium text-stone-700"><span>Saldo restante</span><span>{v.remaining_units}U / {v.standard_units}U</span></div>
-                  <div className="h-2.5 overflow-hidden rounded-full bg-stone-100"><div className="h-full rounded-full bg-rose-700 transition-all" style={{ width: `${pct}%` }} /></div>
+                  <div className="h-2.5 overflow-hidden rounded-full bg-stone-100"><div className="h-full rounded-full bg-neutral-900 transition-all" style={{ width: `${pct}%` }} /></div>
                 </div>
                 <div className="flex flex-wrap gap-2">
                   <input type="text" placeholder="Nome da paciente" value={input.patient} onChange={(e) => setUsageInputs((prev) => ({ ...prev, [v.id]: { ...input, patient: e.target.value } }))} className="min-w-44 flex-1 rounded-xl border border-stone-300 px-3 py-1.5 text-base" />

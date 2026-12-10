@@ -1,5 +1,6 @@
 import { useEffect, useState, type FormEvent } from 'react';
 import { Plus, Save } from 'lucide-react';
+import { AppleSelect } from '../../../components/AppleSelect';
 import { CLINIC_PROCEDURES_CATALOG } from '../../../data/toxina-catalog';
 import { apiFetch } from '../../../lib/api-client';
 import { ToxinaHeader } from '../components/ToxinaHeader';
@@ -106,11 +107,13 @@ export function ProcedimentosPage() {
 
       <form onSubmit={handleCreate} className="mb-6 grid gap-3 rounded-2xl border border-stone-200 bg-white p-4 sm:grid-cols-[1fr_220px_130px_auto]">
         <input type="text" required value={newName} onChange={(e) => setNewName(e.target.value)} placeholder="Novo procedimento personalizado" className="rounded-xl border border-stone-300 px-3 py-2 text-base" />
-        <select value={newCategory} onChange={(e) => setNewCategory(e.target.value)} className="rounded-xl border border-stone-300 px-3 py-2 text-base">
-          {CATEGORIES.map((c) => <option key={c} value={c}>{c}</option>)}
-        </select>
+        <AppleSelect
+          value={newCategory}
+          onChange={setNewCategory}
+          options={CATEGORIES.map((c) => ({ value: c, label: c }))}
+        />
         <input type="number" min="0" value={newPrice} onChange={(e) => setNewPrice(e.target.value)} placeholder="R$" className="rounded-xl border border-stone-300 px-3 py-2 text-base" />
-        <button type="submit" className="inline-flex items-center justify-center gap-1.5 rounded-xl bg-rose-700 px-4 py-2 text-sm font-medium text-white hover:bg-rose-800">
+        <button type="submit" className="inline-flex items-center justify-center gap-1.5 rounded-xl bg-neutral-900 px-4 py-2 text-sm font-medium text-white hover:bg-neutral-800">
           <Plus className="h-4 w-4" aria-hidden="true" /> Adicionar
         </button>
       </form>
@@ -131,7 +134,7 @@ export function ProcedimentosPage() {
                     </div>
                     <div className="flex items-center gap-3">
                       <label className="flex cursor-pointer items-center gap-1.5 text-xs font-medium text-stone-700">
-                        <input type="checkbox" checked={item.enabled} onChange={() => handleToggle(item)} className="h-4 w-4 rounded border-stone-300 text-rose-700" />
+                        <input type="checkbox" checked={item.enabled} onChange={() => handleToggle(item)} className="h-4 w-4 rounded border-stone-300 text-neutral-900" />
                         <span>Eu ofereço</span>
                       </label>
                       <div className="flex items-center gap-1">

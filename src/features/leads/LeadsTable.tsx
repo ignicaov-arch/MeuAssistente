@@ -1,4 +1,5 @@
 import { MessageCircle } from 'lucide-react';
+import { AppleSelect } from '../../components/AppleSelect';
 import { sanitizeUrl } from '../../lib/safe-url';
 
 export type FunnelStage = 'novo' | 'contato' | 'agendado' | 'convertido' | 'arquivado';
@@ -67,15 +68,13 @@ export function LeadsTable({ leads, loading, publicUrl, onStageChange }: Props) 
                 <td className="p-3.5 text-[var(--muted)]">{l.main_difficulty}</td>
                 <td className="p-3.5 text-[var(--muted)]">{l.desired_offer}</td>
                 <td className="p-3.5">
-                  <select
+                  <AppleSelect
                     value={l.funnel_stage}
-                    onChange={(e) => onStageChange(l.id, e.target.value as FunnelStage)}
-                    className="ui-input text-base py-1 min-h-[34px]"
-                  >
-                    {STAGES.map((s) => (
-                      <option key={s.value} value={s.value}>{s.label}</option>
-                    ))}
-                  </select>
+                    onChange={(v) => onStageChange(l.id, v as FunnelStage)}
+                    size="compact"
+                    className="min-w-[140px]"
+                    options={STAGES}
+                  />
                 </td>
                 <td className="p-3.5 text-right">
                   <a href={sanitizeUrl(waUrl)} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 rounded-full bg-emerald-600 text-white px-3 py-1.5 font-medium hover:bg-emerald-700">

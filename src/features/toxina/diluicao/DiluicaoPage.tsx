@@ -63,7 +63,7 @@ export function DiluicaoPage() {
                   onClick={() => handleBrandChange(item.brand)}
                   className={`rounded-xl border px-3 py-2 text-sm font-medium ${
                     brand === item.brand
-                      ? 'border-rose-700 bg-rose-50 text-rose-900'
+                      ? 'border-neutral-900 bg-neutral-100 text-neutral-900'
                       : 'border-stone-200 text-stone-700 hover:bg-stone-50'
                   }`}
                 >
@@ -83,7 +83,7 @@ export function DiluicaoPage() {
                   onClick={() => setVialUnits(vial)}
                   className={`rounded-xl border px-3.5 py-2 text-sm font-semibold ${
                     vialUnits === vial
-                      ? 'border-rose-700 bg-rose-700 text-white'
+                      ? 'border-neutral-900 bg-neutral-900 text-white'
                       : 'border-stone-200 text-stone-700 hover:bg-stone-50'
                   }`}
                 >
@@ -102,7 +102,7 @@ export function DiluicaoPage() {
               onClick={() => setSelectedDilution('seca')}
               className={`rounded-xl border p-3.5 text-left transition ${
                 selectedDilution === 'seca'
-                  ? 'border-rose-700 bg-rose-50'
+                  ? 'border-neutral-900 bg-neutral-100'
                   : 'border-stone-200 hover:bg-stone-50'
               }`}
             >
@@ -114,7 +114,7 @@ export function DiluicaoPage() {
               onClick={() => setSelectedDilution('molhada')}
               className={`rounded-xl border p-3.5 text-left transition ${
                 selectedDilution === 'molhada'
-                  ? 'border-rose-700 bg-rose-50'
+                  ? 'border-neutral-900 bg-neutral-100'
                   : 'border-stone-200 hover:bg-stone-50'
               }`}
             >
@@ -126,7 +126,7 @@ export function DiluicaoPage() {
           <button
             type="button"
             onClick={handleRegisterVial}
-            className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-rose-700 px-4 py-3 text-sm font-semibold text-white hover:bg-rose-800"
+            className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-neutral-900 px-4 py-3 text-sm font-semibold text-white hover:bg-neutral-800"
           >
             <FlaskConical className="h-4 w-4" />
             Registrar como frasco aberto
@@ -135,13 +135,13 @@ export function DiluicaoPage() {
 
         <section className="rounded-2xl border border-stone-200 bg-white p-5 shadow-xs lg:col-span-7">
           <div className="mb-4 flex items-center gap-2 text-stone-900">
-            <Beaker className="h-5 w-5 text-rose-700" />
+            <Beaker className="h-5 w-5 text-neutral-900" />
             <h2 className="font-serif text-xl font-semibold">Protocolo de Reconstituição (6 Passos)</h2>
           </div>
           <ol className="space-y-3">
             {DILUTION_PROTOCOL_STEPS.map((step) => (
               <li key={step.step} className="flex gap-3 rounded-xl border border-stone-100 bg-stone-50/70 p-3.5">
-                <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-rose-700 text-xs font-bold text-white">
+                <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-neutral-900 text-xs font-bold text-white">
                   {step.step}
                 </span>
                 <div>

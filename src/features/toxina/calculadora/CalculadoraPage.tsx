@@ -54,7 +54,7 @@ export function CalculadoraPage() {
             <label className="mb-1.5 block text-xs font-semibold uppercase tracking-wide text-stone-600">Marca</label>
             <div className="grid grid-cols-2 gap-2 sm:grid-cols-4">
               {TOXINA_BRANDS.map((item) => (
-                <button key={item.brand} type="button" onClick={() => handleBrandChange(item.brand)} className={`rounded-xl border px-3 py-2 text-sm font-medium transition ${brand === item.brand ? 'border-rose-700 bg-rose-50 text-rose-900' : 'border-stone-200 text-stone-700 hover:bg-stone-50'}`}>
+                <button key={item.brand} type="button" onClick={() => handleBrandChange(item.brand)} className={`rounded-xl border px-3 py-2 text-sm font-medium transition ${brand === item.brand ? 'border-neutral-900 bg-neutral-100 text-neutral-900' : 'border-stone-200 text-stone-700 hover:bg-stone-50'}`}>
                   {item.brand}
                 </button>
               ))}
@@ -66,7 +66,7 @@ export function CalculadoraPage() {
               <label className="mb-1.5 block text-xs font-semibold uppercase tracking-wide text-stone-600">Frasco</label>
               <div className="flex flex-wrap gap-2">
                 {brandConfig.vials.map((vial) => (
-                  <button key={vial} type="button" onClick={() => setVialUnits(vial)} className={`rounded-xl border px-3.5 py-2 text-sm font-semibold ${vialUnits === vial ? 'border-rose-700 bg-rose-700 text-white' : 'border-stone-200 text-stone-700 hover:bg-stone-50'}`}>
+                  <button key={vial} type="button" onClick={() => setVialUnits(vial)} className={`rounded-xl border px-3.5 py-2 text-sm font-semibold ${vialUnits === vial ? 'border-neutral-900 bg-neutral-900 text-white' : 'border-stone-200 text-stone-700 hover:bg-stone-50'}`}>
                     {vial}U
                   </button>
                 ))}
@@ -76,7 +76,7 @@ export function CalculadoraPage() {
               <label className="mb-1.5 block text-xs font-semibold uppercase tracking-wide text-stone-600">Diluição</label>
               <div className="grid grid-cols-2 gap-2">
                 {(['seca', 'molhada'] as const).map((mode) => (
-                  <button key={mode} type="button" onClick={() => setDilution(mode)} className={`rounded-xl border px-3 py-2 text-sm font-medium ${dilution === mode ? 'border-rose-700 bg-rose-50 text-rose-900' : 'border-stone-200 text-stone-700 hover:bg-stone-50'}`}>
+                  <button key={mode} type="button" onClick={() => setDilution(mode)} className={`rounded-xl border px-3 py-2 text-sm font-medium ${dilution === mode ? 'border-neutral-900 bg-neutral-100 text-neutral-900' : 'border-stone-200 text-stone-700 hover:bg-stone-50'}`}>
                     {mode === 'seca' ? 'Seca (100U/mL)' : 'Molhada (50U/mL)'}
                   </button>
                 ))}
@@ -88,7 +88,7 @@ export function CalculadoraPage() {
             <label className="mb-1.5 block text-xs font-semibold uppercase tracking-wide text-stone-600">Seringa</label>
             <div className="grid grid-cols-3 gap-2">
               {(['0.3mL', '0.5mL', '1mL'] as const).map((base) => (
-                <button key={base} type="button" onClick={() => setSyringeBase(base)} className={`rounded-xl border px-3 py-2 text-sm font-medium ${syringeBase === base ? 'border-rose-700 bg-rose-50 text-rose-900' : 'border-stone-200 text-stone-700 hover:bg-stone-50'}`}>
+                <button key={base} type="button" onClick={() => setSyringeBase(base)} className={`rounded-xl border px-3 py-2 text-sm font-medium ${syringeBase === base ? 'border-neutral-900 bg-neutral-100 text-neutral-900' : 'border-stone-200 text-stone-700 hover:bg-stone-50'}`}>
                   {base.replace('.', ',')}
                 </button>
               ))}
@@ -97,7 +97,7 @@ export function CalculadoraPage() {
               <div className="mt-2 flex items-center gap-2">
                 <span className="text-xs text-stone-500">Escala 1 mL:</span>
                 {(['1by1', '2by2'] as const).map((scale) => (
-                  <button key={scale} type="button" onClick={() => setOneMlScale(scale)} className={`rounded-lg border px-2.5 py-1 text-xs font-medium ${oneMlScale === scale ? 'border-rose-700 bg-rose-700 text-white' : 'border-stone-200 text-stone-700'}`}>
+                  <button key={scale} type="button" onClick={() => setOneMlScale(scale)} className={`rounded-lg border px-2.5 py-1 text-xs font-medium ${oneMlScale === scale ? 'border-neutral-900 bg-neutral-900 text-white' : 'border-stone-200 text-stone-700'}`}>
                     {scale === '1by1' ? '1 em 1' : '2 em 2'}
                   </button>
                 ))}
@@ -119,19 +119,19 @@ export function CalculadoraPage() {
           </div>
         </section>
 
-        <aside className="space-y-4 rounded-2xl border border-rose-200 bg-rose-50/50 p-5 lg:col-span-5">
-          <div className="flex items-center gap-2 text-rose-900">
+        <aside className="space-y-4 rounded-2xl border border-neutral-200 bg-neutral-100/50 p-5 lg:col-span-5">
+          <div className="flex items-center gap-2 text-neutral-900">
             <Syringe className="h-5 w-5" />
             <h2 className="font-serif text-xl font-semibold">Resultado da Aspiração</h2>
           </div>
           <p className="text-xs text-stone-600">{SYRINGE_SPECS[syringeType].label} • Soro no frasco: <strong>{result.salineMl} mL</strong></p>
 
           <div className="grid grid-cols-2 gap-3">
-            <div className="rounded-xl border border-rose-200 bg-white p-3.5">
+            <div className="rounded-xl border border-neutral-200 bg-white p-3.5">
               <span className="text-xs text-stone-500">Risquinhos (ticks)</span>
-              <p className="mt-1 text-2xl font-bold text-rose-800">{result.ticks}</p>
+              <p className="mt-1 text-2xl font-bold text-neutral-900">{result.ticks}</p>
             </div>
-            <div className="rounded-xl border border-rose-200 bg-white p-3.5">
+            <div className="rounded-xl border border-neutral-200 bg-white p-3.5">
               <span className="text-xs text-stone-500">Volume exato</span>
               <p className="mt-1 text-2xl font-bold text-stone-900">{result.volumeMl} mL</p>
             </div>

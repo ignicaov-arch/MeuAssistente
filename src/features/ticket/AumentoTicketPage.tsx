@@ -58,7 +58,7 @@ export function AumentoTicketPage() {
       </div>
 
       {ticketApi.error && (
-        <div className="rounded-xl border border-rose-300 bg-rose-50 px-4 py-2.5 text-xs text-rose-900">
+        <div className="rounded-xl border border-neutral-300 bg-neutral-100 px-4 py-2.5 text-xs text-neutral-900">
           {ticketApi.error}
         </div>
       )}

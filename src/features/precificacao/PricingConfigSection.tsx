@@ -93,7 +93,7 @@ export function PricingConfigSection({
                     <span className="truncate pr-2">{item.name}</span>
                     <div className="flex items-center gap-2 shrink-0">
                       <span className="font-medium">{formatBrlFromCents(item.amount_cents)}</span>
-                      <button type="button" onClick={() => void onDeleteFixedCost(item.id)} aria-label="Excluir custo fixo" className="text-[var(--muted)] hover:text-rose-600">
+                      <button type="button" onClick={() => void onDeleteFixedCost(item.id)} aria-label="Excluir custo fixo" className="text-[var(--muted)] hover:text-red-600">
                         <Trash2 className="h-3.5 w-3.5" />
                       </button>
                     </div>
@@ -130,7 +130,7 @@ export function PricingConfigSection({
                   <div key={fee.installments} className="flex items-center gap-1.5 rounded-full border border-[var(--hairline)] bg-[var(--bg)] px-3 py-1 text-xs">
                     <span className="font-semibold">{fee.installments}x</span>
                     <span className="text-[var(--muted)]">{fee.feePct.toFixed(2)}%</span>
-                    <button type="button" onClick={() => void onDeleteCardFee(fee.installments)} aria-label={`Remover taxa ${fee.installments}x`} className="text-[var(--muted)] hover:text-rose-600">
+                    <button type="button" onClick={() => void onDeleteCardFee(fee.installments)} aria-label={`Remover taxa ${fee.installments}x`} className="text-[var(--muted)] hover:text-red-600">
                       <Trash2 className="h-3 w-3" />
                     </button>
                   </div>

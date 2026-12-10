@@ -3,10 +3,10 @@ import {
   ArrowRight,
   CalendarCheck,
   ShieldCheck,
-  Sparkles,
-  Syringe,
   TrendingUp,
+  Syringe,
 } from 'lucide-react';
+import { BrandLogo } from '../../components/BrandLogo';
 
 const PILLARS = [
   {
@@ -40,9 +40,7 @@ export function BoasVindasPage() {
     <div className="min-h-screen bg-[var(--bg)] text-[var(--ink)] flex flex-col">
       <header className="w-full max-w-6xl mx-auto px-6 py-6 flex items-center justify-between">
         <div className="flex items-center gap-2.5">
-          <div className="w-9 h-9 rounded-xl bg-[var(--blush)] text-white flex items-center justify-center">
-            <Sparkles width={18} height={18} className="shrink-0" />
-          </div>
+          <BrandLogo size={36} />
           <span className="font-display text-2xl font-semibold tracking-tight">
             MeuAssistente
           </span>

@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { CalendarPlus, CheckCircle2, Edit3, ExternalLink, MessageCircle, Plus, Sparkles, Trash2 } from 'lucide-react';
+import { AppleSelect } from '../../components/AppleSelect';
 import type { CalendarScheduleItem } from '../../data/campaigns-types';
 import { formatBrlFromCents } from '../../domain/csv-safe';
 import {
@@ -63,11 +64,18 @@ export function AgendaDayPanel({
           <h2 className="font-display text-2xl font-semibold text-[var(--ink)]">{formatDateBr(selectedDate)}</h2>
         </div>
         <div className="flex items-center gap-2">
-          <select value={paymentMethod} onChange={(e) => setPaymentMethod(e.target.value)} className="ui-input !min-h-[38px] !py-1 text-base w-28" aria-label="Forma de pagamento padrão">
-            <option value="Pix">Pix</option>
-            <option value="Cartão">Cartão</option>
-            <option value="Dinheiro">Dinheiro</option>
-          </select>
+          <AppleSelect
+            value={paymentMethod}
+            onChange={setPaymentMethod}
+            size="compact"
+            className="w-32"
+            ariaLabel="Forma de pagamento padrão"
+            options={[
+              { value: 'Pix', label: 'Pix' },
+              { value: 'Cartão', label: 'Cartão' },
+              { value: 'Dinheiro', label: 'Dinheiro' },
+            ]}
+          />
           <button type="button" onClick={() => onNewAtDate()} className="btn-primary !min-h-[38px] text-xs">
             <Plus width={15} height={15} />
             Agendar

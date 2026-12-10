@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useState, type FormEvent } from 'react';
 import { AlertTriangle, CheckCircle2, Plus, Thermometer } from 'lucide-react';
+import { AppleSelect } from '../../../components/AppleSelect';
 import { apiFetch } from '../../../lib/api-client';
 import { ToxinaHeader } from '../components/ToxinaHeader';
 
@@ -91,12 +92,12 @@ export function GeladeiraPage() {
       <div className="grid gap-6 md:grid-cols-2">
         <form onSubmit={handleAddFridge} className="space-y-3 rounded-2xl border border-stone-200 bg-white p-5">
           <h2 className="flex items-center gap-2 font-serif text-lg font-semibold text-stone-900">
-            <Thermometer className="h-5 w-5 text-rose-700" aria-hidden="true" />
+            <Thermometer className="h-5 w-5 text-neutral-900" aria-hidden="true" />
             Cadastrar Refrigerador
           </h2>
           <input type="text" required value={fridgeName} onChange={(e) => setFridgeName(e.target.value)} placeholder="Ex.: Geladeira Sala 01" className="w-full rounded-xl border border-stone-300 px-3 py-2 text-base" />
           <input type="text" value={thermometerType} onChange={(e) => setThermometerType(e.target.value)} placeholder="Tipo de termômetro" className="w-full rounded-xl border border-stone-300 px-3 py-2 text-base" />
-          <button type="submit" className="inline-flex items-center gap-1.5 rounded-xl bg-rose-700 px-4 py-2 text-sm font-medium text-white hover:bg-rose-800">
+          <button type="submit" className="inline-flex items-center gap-1.5 rounded-xl bg-neutral-900 px-4 py-2 text-sm font-medium text-white hover:bg-neutral-800">
             <Plus className="h-4 w-4" aria-hidden="true" /> Cadastrar Geladeira
           </button>
         </form>
@@ -109,10 +110,12 @@ export function GeladeiraPage() {
               {previewAlert ? 'Fora de 2–8 °C' : 'Faixa Segura'}
             </span>
           </div>
-          <select value={selectedFridge} onChange={(e) => setSelectedFridge(e.target.value)} required className="w-full rounded-xl border border-stone-300 px-3 py-2 text-base">
-            <option value="">Selecione a geladeira</option>
-            {fridges.map((f) => <option key={f.id} value={f.id}>{f.name} ({f.thermometer_type})</option>)}
-          </select>
+          <AppleSelect
+            value={selectedFridge}
+            onChange={setSelectedFridge}
+            placeholder="Selecione a geladeira"
+            options={fridges.map((f) => ({ value: f.id, label: `${f.name} (${f.thermometer_type})` }))}
+          />
           <div className="grid grid-cols-3 gap-2">
             <label className="text-xs text-stone-600">Atual (°C)<input type="number" step="0.1" required value={tempCurrent} onChange={(e) => setTempCurrent(e.target.value)} className="mt-1 w-full rounded-xl border border-stone-300 px-2.5 py-1.5 text-base" /></label>
             <label className="text-xs text-stone-600">Mínima (°C)<input type="number" step="0.1" required value={tempMin} onChange={(e) => setTempMin(e.target.value)} className="mt-1 w-full rounded-xl border border-stone-300 px-2.5 py-1.5 text-base" /></label>

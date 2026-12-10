@@ -76,7 +76,7 @@ export function PricingResultSection({
                   <input type="number" min={0} step={0.01} className="ui-input sm:col-span-3 text-base" placeholder="R$ caixa" value={item.boxPrice || ''} onChange={(e) => updateMaterial(idx, { boxPrice: Math.max(0, Number(e.target.value) || 0) })} />
                   <input type="number" min={1} className="ui-input sm:col-span-2 text-base" placeholder="Qtd caixa" value={item.boxQty || ''} onChange={(e) => updateMaterial(idx, { boxQty: Math.max(1, Number(e.target.value) || 1) })} />
                   <input type="number" min={0} step={0.1} className="ui-input sm:col-span-2 text-base" placeholder="Un. usadas" value={item.unitsUsed || ''} onChange={(e) => updateMaterial(idx, { unitsUsed: Math.max(0, Number(e.target.value) || 0) })} />
-                  <button type="button" onClick={() => removeMaterial(idx)} aria-label="Remover insumo" className="sm:col-span-1 text-[var(--muted)] hover:text-rose-600 flex justify-center">
+                  <button type="button" onClick={() => removeMaterial(idx)} aria-label="Remover insumo" className="sm:col-span-1 text-[var(--muted)] hover:text-red-600 flex justify-center">
                     <Trash2 className="h-4 w-4" />
                   </button>
                 </div>
@@ -184,7 +184,7 @@ export function PricingResultSection({
                   <button type="button" onClick={() => onLoadProcedure(proc)} className="btn-secondary text-xs flex items-center gap-1">
                     <FolderOpen className="h-3.5 w-3.5" /> Abrir
                   </button>
-                  <button type="button" onClick={() => void onDeleteProcedure(proc.id)} aria-label="Excluir procedimento" className="text-[var(--muted)] hover:text-rose-600 p-1">
+                  <button type="button" onClick={() => void onDeleteProcedure(proc.id)} aria-label="Excluir procedimento" className="text-[var(--muted)] hover:text-red-600 p-1">
                     <Trash2 className="h-4 w-4" />
                   </button>
                 </div>

@@ -1,5 +1,6 @@
 import { type FormEvent } from 'react';
 import { CheckCircle2, LifeBuoy, MessageSquare, Send } from 'lucide-react';
+import { AppleSelect } from '../../components/AppleSelect';
 
 export type TicketStatus = 'open' | 'in_progress' | 'resolved';
 
@@ -55,15 +56,17 @@ export function TicketDetailPanel({
           </h2>
           <p className="mt-1 text-xs text-[var(--muted)]">{ticket.description}</p>
         </div>
-        <select
+        <AppleSelect
           value={ticket.status}
-          onChange={(e) => onStatusChange(e.target.value as TicketStatus)}
-          className="ui-input text-base w-auto min-w-[150px]"
-        >
-          <option value="open">Aberto</option>
-          <option value="in_progress">Em atendimento</option>
-          <option value="resolved">Resolvido</option>
-        </select>
+          onChange={(v) => onStatusChange(v as TicketStatus)}
+          size="compact"
+          className="min-w-[160px]"
+          options={[
+            { value: 'open', label: 'Aberto' },
+            { value: 'in_progress', label: 'Em atendimento' },
+            { value: 'resolved', label: 'Resolvido' },
+          ]}
+        />
       </div>
 
       {ticket.trusted_link_id && ticket.status !== 'resolved' && (

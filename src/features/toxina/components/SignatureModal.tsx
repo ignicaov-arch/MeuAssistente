@@ -112,7 +112,7 @@ export function SignatureModal({ open, title, onClose, onConfirm, onSave }: Sign
             type="button"
             disabled={!hasStroke}
             onClick={handleConfirm}
-            className="inline-flex items-center gap-1.5 rounded-xl bg-rose-700 px-4 py-2 text-sm font-semibold text-white hover:bg-rose-800 disabled:cursor-not-allowed disabled:opacity-50"
+            className="inline-flex items-center gap-1.5 rounded-xl bg-neutral-900 px-4 py-2 text-sm font-semibold text-white hover:bg-neutral-800 disabled:cursor-not-allowed disabled:opacity-50"
           >
             <Check className="h-4 w-4" />
             Confirmar

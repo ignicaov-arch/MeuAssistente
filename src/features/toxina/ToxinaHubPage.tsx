@@ -1,10 +1,12 @@
+import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import {
-  Activity, AlertTriangle, BookOpen, Calculator, Camera, ClipboardList,
+  Activity, AlertTriangle, ArrowRight, BookOpen, Calculator, Camera, ClipboardList,
   FileCheck2, FlaskConical, Library, ListChecks, PackageOpen, ShieldAlert,
   Sparkles, Syringe, Thermometer, Timer,
 } from 'lucide-react';
 import type { LucideIcon } from 'lucide-react';
+import { apiFetch } from '../../lib/api-client';
 import { ToxinaHeader } from './components/ToxinaHeader';
 
 interface HubModule {
@@ -21,7 +23,7 @@ const TOXINA_MODULES: readonly HubModule[] = [
   { title: 'Preparo de Frasco', description: 'Passo a passo de reconstituição seca (100U/mL) e molhada (50U/mL).', to: '/toxina/diluicao', category: 'Preparo', icon: FlaskConical },
   { title: 'Frasco Aberto 24h', description: 'Contador regressivo de estabilidade, lote e registro de consumo.', to: '/toxina/frasco-aberto', category: 'Controle', icon: Timer },
   { title: 'Marcas & Equivalências', description: 'Comparativo clínico das 8 marcas registradas e conservação.', to: '/toxina/calculadora', category: 'Farmacologia', icon: PackageOpen },
-  { title: 'Mapa de Aplicação', description: 'Marcação anatômica interativa, paleta 1U–7U e exportação PDF.', to: '/toxina/mapa', category: 'Aplicação', icon: Syringe, featured: true },
+  { title: 'Mapa de Aplicação', description: 'Suba a foto do paciente, marque pontos 1U-7U e exporte PNG/PDF.', to: '/toxina/mapa', category: 'Aplicação', icon: Syringe, featured: true },
   { title: 'Anamnese (11 Etapas)', description: 'Triagem clínica com 6 bloqueios absolutos e 7 alertas de atenção.', to: '/toxina/anamnese/ficha', category: 'Prontuário', icon: ClipboardList },
   { title: 'Histórico de Anamneses', description: 'Prontuários salvos, alertas emitidos e busca por paciente.', to: '/toxina/anamnese', category: 'Prontuário', icon: FileCheck2 },
   { title: 'Oportunidades & Proposta', description: 'Cruzamento de queixas com procedimentos para plano de 30 dias.', to: '/toxina/anamnese/oportunidades', category: 'Conversão', icon: Sparkles },
@@ -37,14 +39,42 @@ const TOXINA_MODULES: readonly HubModule[] = [
 ];
 
 export function ToxinaHubPage() {
+  const [needsTempLog, setNeedsTempLog] = useState(false);
+
+  useEffect(() => {
+    const today = new Date().toISOString().slice(0, 10);
+    apiFetch<{ logs: Array<{ recorded_at: string }> }>('/api/toxina/fridge-logs')
+      .then((res) => {
+        const hasToday = (res.logs ?? []).some((l) => l.recorded_at.startsWith(today));
+        setNeedsTempLog(!hasToday);
+      })
+      .catch(() => setNeedsTempLog(false));
+  }, []);
+
   return (
-    <section className="mx-auto max-w-6xl px-4 py-6">
+    <section className="mx-auto max-w-6xl space-y-5">
       <ToxinaHeader
         title="Suíte Clínica de Toxina Botulínica"
-        subtitle="16+ fluxos integrados de preparo, aplicação, segurança sanitária e estudo clínico."
+        subtitle="17 fluxos integrados de preparo, aplicação em foto, segurança sanitária e estudo clínico."
         backTo="/"
         backLabel="Voltar ao Início"
       />
+
+      {needsTempLog && (
+        <Link
+          to="/toxina/geladeira"
+          className="flex items-center justify-between gap-3 rounded-2xl border border-amber-300/80 bg-amber-50/90 px-4 py-3 text-xs sm:text-sm text-amber-950 hover:bg-amber-100/80 transition"
+        >
+          <span className="inline-flex items-center gap-2 font-medium">
+            <Thermometer className="h-4 w-4 text-amber-700 shrink-0" />
+            Você ainda não registrou a temperatura da geladeira hoje.
+          </span>
+          <span className="inline-flex items-center gap-1 font-semibold shrink-0">
+            Registrar <ArrowRight className="h-3.5 w-3.5" />
+          </span>
+        </Link>
+      )}
+
       <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
         {TOXINA_MODULES.map((mod) => {
           const Icon = mod.icon;
@@ -54,25 +84,25 @@ export function ToxinaHubPage() {
               to={mod.to}
               className={`group flex flex-col justify-between rounded-2xl border p-4 transition hover:-translate-y-0.5 hover:shadow-md ${
                 mod.featured
-                  ? 'border-rose-300 bg-gradient-to-br from-rose-50/90 to-white sm:col-span-2'
-                  : 'border-stone-200 bg-white hover:border-rose-200'
+                  ? 'border-black/[0.12] bg-[#1D1D1F] text-white sm:col-span-2'
+                  : 'border-black/[0.08] bg-white hover:border-black/20'
               }`}
             >
               <div>
                 <div className="mb-3 flex items-center justify-between">
-                  <span className="inline-flex h-9 w-9 items-center justify-center rounded-xl bg-rose-100 text-rose-800">
+                  <span className={`inline-flex h-9 w-9 items-center justify-center rounded-xl ${mod.featured ? 'bg-white/15 text-white' : 'bg-[#F5F5F7] text-[#1D1D1F]'}`}>
                     <Icon className="h-5 w-5" aria-hidden="true" />
                   </span>
-                  <span className="rounded-full bg-stone-100 px-2.5 py-0.5 text-[11px] font-medium text-stone-700">
+                  <span className={`rounded-full px-2.5 py-0.5 text-[11px] font-medium ${mod.featured ? 'bg-white/15 text-white/90' : 'bg-[#F5F5F7] text-[#6E6E73]'}`}>
                     {mod.category}
                   </span>
                 </div>
-                <h2 className="font-serif text-lg font-semibold text-stone-900 group-hover:text-rose-800">
+                <h2 className={`text-base font-semibold ${mod.featured ? 'text-white' : 'text-[#1D1D1F]'}`}>
                   {mod.title}
                 </h2>
-                <p className="mt-1 text-xs leading-relaxed text-stone-600">{mod.description}</p>
+                <p className={`mt-1 text-xs leading-relaxed ${mod.featured ? 'text-white/75' : 'text-[#6E6E73]'}`}>{mod.description}</p>
               </div>
-              <span className="mt-4 text-xs font-semibold text-rose-700 group-hover:underline">
+              <span className={`mt-4 text-xs font-semibold group-hover:underline ${mod.featured ? 'text-white' : 'text-[#0071E3]'}`}>
                 Abrir módulo
               </span>
             </Link>

@@ -1,6 +1,7 @@
 import { useState, type FormEvent } from 'react';
 import { Link, Navigate, useNavigate } from 'react-router-dom';
-import { ArrowLeft, Lock, Mail, Sparkles, User } from 'lucide-react';
+import { ArrowLeft, Lock, Mail, User } from 'lucide-react';
+import { BrandLogo } from '../../components/BrandLogo';
 import { useAuth } from './AuthContext';
 import { ApiError } from '../../lib/api-client';
 
@@ -49,10 +50,8 @@ export function LoginPage() {
         </Link>
 
         <div className="glass-card p-6 sm:p-8">
-          <div className="flex items-center gap-2.5 mb-2">
-            <div className="w-9 h-9 rounded-xl bg-[var(--blush)] text-white flex items-center justify-center">
-              <Sparkles width={18} height={18} className="shrink-0" />
-            </div>
+          <div className="flex items-center gap-3 mb-2">
+            <BrandLogo size={36} />
             <h1 className="font-display text-3xl font-semibold text-[var(--ink)]">MeuAssistente</h1>
           </div>
           <p className="text-sm text-[var(--muted)] mb-6">

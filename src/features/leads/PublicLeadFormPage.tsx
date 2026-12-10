@@ -151,7 +151,7 @@ export function PublicLeadFormPage() {
           <p className="text-xs text-[var(--muted)]">{pageMeta.subtitle}</p>
         </div>
 
-        {error && <div className="rounded-xl border border-rose-200 bg-rose-50 px-4 py-3 text-sm text-rose-800">{error}</div>}
+        {error && <div className="rounded-xl border border-neutral-200 bg-neutral-100 px-4 py-3 text-sm text-neutral-900">{error}</div>}
 
         <form onSubmit={handleSubmit} className="glass-card p-6 space-y-5">
           {pageQuestions.map((q) => (

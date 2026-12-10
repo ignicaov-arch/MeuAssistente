@@ -1,3 +1,4 @@
+import { AppleSelect } from '../../components/AppleSelect';
 import type { LeadQuestion } from '../../data/lead-form-schema';
 
 type AnswerValue = string | string[];
@@ -46,16 +47,12 @@ export function LeadQuestionField({
       )}
 
       {q.type === 'select' && (
-        <select
+        <AppleSelect
           value={typeof value === 'string' ? value : ''}
-          onChange={(e) => onSingleChange(e.target.value)}
-          className="ui-input text-base"
-        >
-          <option value="">Selecione...</option>
-          {q.options?.map((opt) => (
-            <option key={opt} value={opt}>{opt}</option>
-          ))}
-        </select>
+          onChange={onSingleChange}
+          placeholder="Selecione..."
+          options={(q.options ?? []).map((opt) => ({ value: opt, label: opt }))}
+        />
       )}
 
       {q.type === 'radio' && (

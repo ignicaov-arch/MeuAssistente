@@ -2,52 +2,53 @@
 @import "./system-controls.css";
 
 @theme {
-  --font-display: 'Cormorant Garamond', Georgia, serif;
-  --font-sans: 'Outfit', system-ui, -apple-system, sans-serif;
-  --color-bg: #FAF7F5;
+  --font-display: 'Inter', -apple-system, BlinkMacSystemFont, 'SF Pro Display', system-ui, sans-serif;
+  --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'SF Pro Text', system-ui, sans-serif;
+  --color-bg: #F5F5F7;
   --color-surface: #FFFFFF;
-  --color-ink: #231A1E;
-  --color-muted: #6E5D63;
-  --color-blush: #B86B80;
-  --color-blush-soft: #F3E4E8;
-  --color-gold: #B5894B;
-  --color-gold-soft: #F6EFE2;
-  --color-sage: #4A6151;
-  --color-sage-soft: #E9EFEA;
+  --color-ink: #1D1D1F;
+  --color-muted: #6E6E73;
+  --color-blush: #1D1D1F;
+  --color-blush-soft: #ECEEF2;
+  --color-gold: #0071E3;
+  --color-gold-soft: #EBF4FF;
+  --color-sage: #1E7E4E;
+  --color-sage-soft: #E9F7EF;
 }
 
 :root {
-  --bg: #FAF7F5;
+  --bg: #F5F5F7;
   --surface: #FFFFFF;
-  --ink: #231A1E;
-  --muted: #6E5D63;
-  --blush: #B86B80;
-  --blush-soft: #F3E4E8;
-  --gold: #B5894B;
-  --gold-soft: #F6EFE2;
-  --sage: #4A6151;
-  --sage-soft: #E9EFEA;
-  --hairline: rgba(35, 26, 30, 0.09);
+  --ink: #1D1D1F;
+  --muted: #6E6E73;
+  --blush: #1D1D1F;
+  --blush-soft: #ECEEF2;
+  --gold: #0071E3;
+  --gold-soft: #EBF4FF;
+  --sage: #1E7E4E;
+  --sage-soft: #E9F7EF;
+  --hairline: rgba(0, 0, 0, 0.08);
 }
 
-.font-display {
-  font-family: 'Cormorant Garamond', Georgia, serif;
-  letter-spacing: -0.01em;
+.font-display,
+.font-serif {
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'SF Pro Display', system-ui, sans-serif;
+  letter-spacing: -0.025em;
 }
 
 .glass-card {
-  background: rgba(255, 255, 255, 0.88);
-  backdrop-filter: blur(12px);
+  background: rgba(255, 255, 255, 0.94);
+  backdrop-filter: blur(16px);
   border: 1px solid var(--hairline);
-  border-radius: 20px;
-  box-shadow: 0 10px 30px -18px rgba(35, 26, 30, 0.16);
+  border-radius: 18px;
+  box-shadow: 0 2px 12px -4px rgba(0, 0, 0, 0.06);
 }
 
 .ui-input {
   width: 100%;
-  min-height: 46px;
+  min-height: 44px;
   border-radius: 12px;
-  border: 1px solid rgba(35, 26, 30, 0.14);
+  border: 1px solid rgba(0, 0, 0, 0.14);
   background-color: #FFFFFF;
   padding: 10px 14px;
   color: var(--ink);
@@ -56,8 +57,8 @@
 
 .ui-input:focus {
   outline: none;
-  border-color: var(--blush);
-  box-shadow: 0 0 0 3px rgba(184, 107, 128, 0.16);
+  border-color: #0071E3;
+  box-shadow: 0 0 0 3px rgba(0, 113, 227, 0.16);
 }
 
 .btn-primary {
@@ -68,7 +69,7 @@
   min-height: 44px;
   padding: 0 20px;
   border-radius: 9999px;
-  background-color: var(--blush);
+  background-color: #1D1D1F;
   color: #FFFFFF;
   font-weight: 500;
   transition: transform 0.15s ease, background-color 0.15s ease;
@@ -76,11 +77,11 @@
 }
 
 .btn-primary:hover:not(:disabled) {
-  background-color: #A4596E;
+  background-color: #2E2E32;
 }
 
 .btn-primary:disabled {
-  opacity: 0.6;
+  opacity: 0.55;
   cursor: not-allowed;
 }
 
@@ -92,7 +93,7 @@
   min-height: 44px;
   padding: 0 20px;
   border-radius: 9999px;
-  background-color: var(--gold);
+  background-color: #0071E3;
   color: #FFFFFF;
   font-weight: 500;
   transition: background-color 0.15s ease;
@@ -100,7 +101,7 @@
 }
 
 .btn-gold:hover:not(:disabled) {
-  background-color: #9C743C;
+  background-color: #0062C4;
 }
 
 .btn-secondary {
@@ -113,12 +114,12 @@
   border-radius: 9999px;
   background-color: var(--surface);
   color: var(--ink);
-  border: 1px solid var(--hairline);
+  border: 1px solid rgba(0, 0, 0, 0.12);
   font-weight: 500;
   transition: background-color 0.15s ease;
   cursor: pointer;
 }
 
 .btn-secondary:hover:not(:disabled) {
-  background-color: var(--blush-soft);
+  background-color: #F5F5F7;
 }

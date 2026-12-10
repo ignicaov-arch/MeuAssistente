@@ -1,4 +1,5 @@
 import { useState, type FormEvent } from 'react';
+import { AppleSelect } from '../../components/AppleSelect';
 import { apiFetch, ApiError } from '../../lib/api-client';
 
 export function parseBrlToCents(raw: string): number {
@@ -57,10 +58,15 @@ export function CashFlowEntryForm({ onSuccess, onCancel, onError }: Props) {
 
   return (
     <form onSubmit={handleSubmit} className="glass-card p-5 grid grid-cols-1 gap-3 sm:grid-cols-3">
-      <select value={entryType} onChange={(e) => setEntryType(e.target.value as 'income' | 'expense')} className="ui-input" aria-label="Tipo de lançamento">
-        <option value="income">Entrada</option>
-        <option value="expense">Saída</option>
-      </select>
+      <AppleSelect
+        value={entryType}
+        onChange={(v) => setEntryType(v as 'income' | 'expense')}
+        ariaLabel="Tipo de lançamento"
+        options={[
+          { value: 'income', label: 'Entrada' },
+          { value: 'expense', label: 'Saída' },
+        ]}
+      />
       <input required value={description} onChange={(e) => setDescription(e.target.value)} placeholder="Descrição" className="ui-input sm:col-span-2" />
       <input required value={category} onChange={(e) => setCategory(e.target.value)} placeholder="Categoria" className="ui-input" />
       <input value={paymentMethod} onChange={(e) => setPaymentMethod(e.target.value)} placeholder="Forma de pagamento" className="ui-input" />

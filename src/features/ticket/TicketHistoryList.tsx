@@ -78,7 +78,7 @@ export function TicketHistoryList({
                   type="button"
                   onClick={() => onDelete(item.id)}
                   disabled={deletingId === item.id}
-                  className="btn-secondary !min-h-[36px] !px-3 text-xs text-rose-700"
+                  className="btn-secondary !min-h-[36px] !px-3 text-xs text-neutral-900"
                   aria-label={`Excluir combinação ${item.main_procedure}`}
                 >
                   <Trash2 className="w-3.5 h-3.5" />

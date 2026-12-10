@@ -1,4 +1,5 @@
 import { type FormEvent } from 'react';
+import { AppleSelect } from '../../components/AppleSelect';
 
 export interface NewTicketFormState {
   category: string;
@@ -24,15 +25,15 @@ export function NewTicketForm({ form, onChange, onSubmit }: Props) {
         onChange={(e) => onChange({ ...form, subject: e.target.value })}
         className="ui-input text-base"
       />
-      <select
+      <AppleSelect
         value={form.priority}
-        onChange={(e) => onChange({ ...form, priority: e.target.value as 'low' | 'normal' | 'high' })}
-        className="ui-input text-base"
-      >
-        <option value="low">Prioridade Baixa</option>
-        <option value="normal">Prioridade Normal</option>
-        <option value="high">Prioridade Alta</option>
-      </select>
+        onChange={(v) => onChange({ ...form, priority: v as 'low' | 'normal' | 'high' })}
+        options={[
+          { value: 'low', label: 'Prioridade Baixa' },
+          { value: 'normal', label: 'Prioridade Normal' },
+          { value: 'high', label: 'Prioridade Alta' },
+        ]}
+      />
       <textarea
         required
         rows={3}

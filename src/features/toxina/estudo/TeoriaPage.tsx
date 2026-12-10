@@ -35,7 +35,7 @@ export function TeoriaPage() {
               onClick={() => setActiveNum(ch.chapter)}
               className={`flex w-full items-start gap-2.5 rounded-xl px-3 py-2 text-left text-sm transition ${
                 ch.chapter === current.chapter
-                  ? 'bg-rose-50 font-semibold text-rose-900'
+                  ? 'bg-neutral-100 font-semibold text-neutral-900'
                   : 'text-stone-700 hover:bg-stone-50'
               }`}
             >
@@ -49,7 +49,7 @@ export function TeoriaPage() {
 
         <article className="flex flex-col justify-between rounded-2xl border border-stone-200 bg-white p-6">
           <div>
-            <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wide text-rose-700">
+            <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wide text-neutral-900">
               <BookOpen className="h-4 w-4" aria-hidden="true" />
               <span>Capítulo {current.chapter} de {TOXINA_STUDY_CHAPTERS.length}</span>
             </div>
@@ -91,7 +91,7 @@ export function TeoriaPage() {
               type="button"
               disabled={current.chapter >= TOXINA_STUDY_CHAPTERS.length}
               onClick={() => setActiveNum((n) => Math.min(TOXINA_STUDY_CHAPTERS.length, n + 1))}
-              className="inline-flex items-center gap-1 rounded-xl bg-rose-700 px-3 py-1.5 text-xs font-medium text-white disabled:opacity-40"
+              className="inline-flex items-center gap-1 rounded-xl bg-neutral-900 px-3 py-1.5 text-xs font-medium text-white disabled:opacity-40"
             >
               Próximo <ChevronRight className="h-4 w-4" aria-hidden="true" />
             </button>

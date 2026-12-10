@@ -1,5 +1,6 @@
 import { useState, type FormEvent } from 'react';
 import { X } from 'lucide-react';
+import { AppleSelect } from '../../components/AppleSelect';
 import { apiFetch, ApiError } from '../../lib/api-client';
 import type { AppointmentItem, PatientOption } from './agenda-types';
 
@@ -93,12 +94,14 @@ export function AppointmentModal({
           {patients.length > 0 && (
             <div>
               <label className="block text-xs font-medium text-[var(--muted)] mb-1">Selecionar paciente cadastrado</label>
-              <select value={patientId} onChange={(e) => handlePatientSelect(e.target.value)} className="ui-input">
-                <option value="">Avulso / Digitar manualmente</option>
-                {patients.map((p) => (
-                  <option key={p.id} value={p.id}>{p.name} ({p.phone})</option>
-                ))}
-              </select>
+              <AppleSelect
+                value={patientId}
+                onChange={handlePatientSelect}
+                options={[
+                  { value: '', label: 'Avulso / Digitar manualmente' },
+                  ...patients.map((p) => ({ value: p.id, label: `${p.name} (${p.phone})` })),
+                ]}
+              />
             </div>
           )}
 

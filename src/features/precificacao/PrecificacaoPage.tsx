@@ -82,7 +82,7 @@ export function PrecificacaoPage() {
         <h1 className="font-display text-3xl sm:text-4xl font-semibold mt-1">Precificação Estratégica</h1>
       </div>
 
-      {pricing.error && <div className="rounded-xl border border-rose-300 bg-rose-50 px-4 py-2.5 text-xs text-rose-900">{pricing.error}</div>}
+      {pricing.error && <div className="rounded-xl border border-neutral-300 bg-neutral-100 px-4 py-2.5 text-xs text-neutral-900">{pricing.error}</div>}
       {pricing.feedback && <div className="rounded-xl border border-emerald-300 bg-emerald-50 px-4 py-2.5 text-xs text-emerald-900">{pricing.feedback}</div>}
 
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">

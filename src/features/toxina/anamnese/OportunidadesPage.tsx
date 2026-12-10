@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useState } from 'react';
 import { useLocation, useSearchParams } from 'react-router-dom';
 import { CalendarDays, CheckSquare, FileDown, Sparkles } from 'lucide-react';
+import { AppleSelect } from '../../../components/AppleSelect';
 import { CLINIC_PROCEDURES_CATALOG } from '../../../data/toxina-catalog';
 import { formatBrlFromCents as formatBrl } from '../../../domain/csv-safe';
 import { apiFetch } from '../../../lib/api-client';
@@ -137,11 +138,14 @@ export function OportunidadesPage() {
       {anamneses.length > 0 && (
         <div className="rounded-xl border border-slate-200 bg-white p-4">
           <label className="mb-1 block text-xs font-semibold text-slate-700">Paciente / Anamnese selecionada</label>
-          <select value={current?.id ?? ''} onChange={(e) => setSelectedId(e.target.value)} className="w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-base">
-            {anamneses.map((a) => (
-              <option key={a.id} value={a.id}>{a.patient_name} - {new Date(a.created_at).toLocaleDateString('pt-BR')}</option>
-            ))}
-          </select>
+          <AppleSelect
+            value={current?.id ?? ''}
+            onChange={setSelectedId}
+            options={anamneses.map((a) => ({
+              value: a.id,
+              label: `${a.patient_name} - ${new Date(a.created_at).toLocaleDateString('pt-BR')}`,
+            }))}
+          />
         </div>
       )}
 
