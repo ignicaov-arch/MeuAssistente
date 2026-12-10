@@ -47,8 +47,9 @@ export function AppShell() {
           <div className="lg:hidden border-b border-[var(--hairline)] bg-white/70 px-4 py-2 overflow-x-auto">
             <div className="flex items-center gap-2 min-w-max">
               {activePillar.subLinks.map((sub) => {
-                const subActive =
-                  pathname === sub.to || pathname.startsWith(`${sub.to}/`);
+                const subActive = sub.exact
+                  ? pathname === sub.to
+                  : pathname === sub.to || pathname.startsWith(`${sub.to}/`);
                 return (
                   <Link
                     key={sub.to}

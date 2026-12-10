@@ -10,6 +10,7 @@ import {
 export interface NavSubLink {
   label: string;
   to: string;
+  exact?: boolean;
 }
 
 export interface NavPillar {
@@ -35,6 +36,23 @@ export const NAV_PILLARS: NavPillar[] = [
     to: '/toxina',
     icon: Syringe,
     matchPrefixes: ['/toxina'],
+    subLinks: [
+      { label: 'Central Toxina', to: '/toxina', exact: true },
+      { label: 'Calculadora', to: '/toxina/calculadora' },
+      { label: 'Diluição', to: '/toxina/diluicao' },
+      { label: 'Mapa Facial c/ Foto', to: '/toxina/mapa' },
+      { label: 'Frasco Aberto 24h', to: '/toxina/frasco-aberto' },
+      { label: 'Anamnese 11 Etapas', to: '/toxina/anamnese' },
+      { label: 'Geladeira 2°C-8°C', to: '/toxina/geladeira' },
+      { label: 'Orientações Pós', to: '/toxina/orientacoes' },
+      { label: 'Fórmulas & Receitas', to: '/toxina/formulas' },
+      { label: 'Intercorrências', to: '/toxina/intercorrencias' },
+      { label: 'Antes & Depois', to: '/toxina/antes-depois' },
+      { label: 'Teoria & Estudo', to: '/toxina/teoria' },
+      { label: 'Referências', to: '/toxina/referencias' },
+      { label: 'Alertas ANVISA', to: '/toxina/alertas' },
+      { label: 'Procedimentos', to: '/toxina/procedimentos' },
+    ],
   },
   {
     id: 'gestao',
@@ -57,12 +75,14 @@ export const NAV_PILLARS: NavPillar[] = [
     matchPrefixes: [
       '/campanhas',
       '/estrategias',
+      '/grupo-vip',
       '/aumento-ticket',
       '/biblioteca',
     ],
     subLinks: [
       { label: 'Campanhas', to: '/campanhas' },
       { label: 'Estratégias', to: '/estrategias' },
+      { label: 'Grupo VIP 70/30', to: '/grupo-vip' },
       { label: 'Aumento de Ticket', to: '/aumento-ticket' },
       { label: 'Biblioteca & Estúdio', to: '/biblioteca' },
     ],

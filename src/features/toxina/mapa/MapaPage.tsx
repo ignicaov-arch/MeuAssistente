@@ -3,8 +3,9 @@ import { Trash2 } from 'lucide-react';
 import type { DilutionMode, SyringeType, ToxinaBrand } from '../../../domain/toxina-calc';
 import { SignatureModal } from '../components/SignatureModal';
 import { ToxinaHeader } from '../components/ToxinaHeader';
-import { MapaCanvas, type MapPoint } from './MapaCanvas';
+import { MapaCanvas } from './MapaCanvas';
 import { MapaSummary } from './MapaSummary';
+import { buildPresetPoints, type MapPoint } from './mapa-presets';
 
 interface SavedMapRow {
   id: string;
@@ -18,6 +19,8 @@ interface SavedMapRow {
 }
 
 export function MapaPage() {
+  const [photoUrl, setPhotoUrl] = useState<string | null>(null);
+  const [showGuide, setShowGuide] = useState<boolean>(true);
   const [points, setPoints] = useState<MapPoint[]>([]);
   const [selectedDose, setSelectedDose] = useState<number>(2);
   const [patientName, setPatientName] = useState('');
@@ -89,17 +92,60 @@ export function MapaPage() {
     }
   };
 
+  const handleMovePoint = (id: string, xPct: number, yPct: number) => {
+    setPoints((prev) => prev.map((pt) => (pt.id === id ? { ...pt, xPct, yPct } : pt)));
+  };
+
+  const handleApplyPreset = (presetId: string) => {
+    setPoints(buildPresetPoints(presetId));
+  };
+
   return (
     <div className="mx-auto max-w-6xl px-4 py-6">
-      <ToxinaHeader title="Mapa de Aplicação Facial" subtitle="Marcação anatômica por unidade, cálculo automático de seringas, assinatura e PDF." />
+      <ToxinaHeader title="Mapa de Aplicação Facial" subtitle="Suba a foto do paciente, aplique protocolos prontos, ajuste os pontos e exporte PNG ou PDF." />
       {feedback ? <div className="mb-4 rounded-xl border border-rose-200 bg-rose-50 px-4 py-2.5 text-xs font-medium text-rose-900">{feedback}</div> : null}
 
       <div className="grid gap-6 lg:grid-cols-12">
         <div className="lg:col-span-7">
-          <MapaCanvas points={points} selectedDose={selectedDose} onSelectDose={setSelectedDose} onAddPoint={(pt) => setPoints((prev) => [...prev, pt])} onRemovePoint={(id) => setPoints((prev) => prev.filter((pt) => pt.id !== id))} onUndo={() => setPoints((prev) => prev.slice(0, -1))} onClear={() => setPoints([])} />
+          <MapaCanvas
+            photoUrl={photoUrl}
+            onPhotoChange={setPhotoUrl}
+            showGuide={showGuide}
+            onToggleGuide={() => setShowGuide((v) => !v)}
+            points={points}
+            selectedDose={selectedDose}
+            onSelectDose={setSelectedDose}
+            onAddPoint={(pt) => setPoints((prev) => [...prev, pt])}
+            onMovePoint={handleMovePoint}
+            onRemovePoint={(id) => setPoints((prev) => prev.filter((pt) => pt.id !== id))}
+            onApplyPreset={handleApplyPreset}
+            onUndo={() => setPoints((prev) => prev.slice(0, -1))}
+            onClear={() => setPoints([])}
+          />
         </div>
         <div className="lg:col-span-5">
-          <MapaSummary points={points} patientName={patientName} onPatientNameChange={setPatientName} brand={brand} onBrandChange={setBrand} batchCode={batchCode} onBatchCodeChange={setBatchCode} expiryLabel={expiryLabel} onExpiryLabelChange={setExpiryLabel} dilutionMode={dilutionMode} onDilutionModeChange={setDilutionMode} syringeType={syringeType} onSyringeTypeChange={setSyringeType} patientSignature={patientSig} professionalSignature={profSig} onOpenSignature={setSigRole} onSave={handleSave} saving={saving} />
+          <MapaSummary
+            photoUrl={photoUrl}
+            showGuide={showGuide}
+            points={points}
+            patientName={patientName}
+            onPatientNameChange={setPatientName}
+            brand={brand}
+            onBrandChange={setBrand}
+            batchCode={batchCode}
+            onBatchCodeChange={setBatchCode}
+            expiryLabel={expiryLabel}
+            onExpiryLabelChange={setExpiryLabel}
+            dilutionMode={dilutionMode}
+            onDilutionModeChange={setDilutionMode}
+            syringeType={syringeType}
+            onSyringeTypeChange={setSyringeType}
+            patientSignature={patientSig}
+            professionalSignature={profSig}
+            onOpenSignature={setSigRole}
+            onSave={handleSave}
+            saving={saving}
+          />
         </div>
       </div>
 
@@ -109,11 +155,11 @@ export function MapaPage() {
           <div className="grid gap-2 sm:grid-cols-2 lg:grid-cols-3">
             {savedMaps.map((row) => (
               <div key={row.id} className="flex items-center justify-between rounded-xl border border-stone-200 p-3 text-xs">
-                <button type="button" onClick={() => handleLoadMap(row)} className="text-left hover:text-rose-800">
+                <button type="button" onClick={() => handleLoadMap(row)} className="min-h-[36px] text-left hover:text-rose-800">
                   <p className="font-semibold text-stone-900">{row.patient_name}</p>
-                  <p className="text-stone-500">{row.total_units}U • {row.brand ?? 'Marca padrão'}</p>
+                  <p className="text-stone-500">{row.total_units}U · {row.brand ?? 'Marca padrão'}</p>
                 </button>
-                <button type="button" onClick={() => handleDeleteMap(row.id)} className="rounded-lg p-1.5 text-stone-400 hover:bg-red-50 hover:text-red-700" aria-label="Excluir mapa"><Trash2 className="h-4 w-4" /></button>
+                <button type="button" onClick={() => handleDeleteMap(row.id)} className="min-h-[36px] rounded-lg p-1.5 text-stone-400 hover:bg-red-50 hover:text-red-700" aria-label="Excluir mapa"><Trash2 className="h-4 w-4" /></button>
               </div>
             ))}
           </div>

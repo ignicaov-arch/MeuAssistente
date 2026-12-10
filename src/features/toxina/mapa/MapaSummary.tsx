@@ -1,11 +1,14 @@
-import { useMemo } from 'react';
-import { Calendar, FileDown, MessageCircle, PenTool, Save } from 'lucide-react';
+import { useMemo, useState } from 'react';
+import { Calendar, Download, FileDown, MessageCircle, PenTool, Save } from 'lucide-react';
 import { jsPDF } from 'jspdf';
-import { sanitizeUrl } from '../../../lib/safe-url';
 import { TOXINA_BRANDS, calculateSyringeDraw, type DilutionMode, type SyringeType, type ToxinaBrand } from '../../../domain/toxina-calc';
-import { DOSE_PALETTE, type MapPoint } from './MapaCanvas';
+import { sanitizeUrl } from '../../../lib/safe-url';
+import { renderAnnotatedMapDataUrl } from './mapa-export';
+import { DOSE_PALETTE, type MapPoint } from './mapa-presets';
 
 interface MapaSummaryProps {
+  photoUrl: string | null;
+  showGuide: boolean;
   points: MapPoint[];
   patientName: string;
   onPatientNameChange: (v: string) => void;
@@ -27,7 +30,8 @@ interface MapaSummaryProps {
 }
 
 export function MapaSummary(props: MapaSummaryProps) {
-  const { points, patientName, brand, batchCode, expiryLabel, dilutionMode, syringeType } = props;
+  const { photoUrl, showGuide, points, patientName, brand, batchCode, expiryLabel, dilutionMode, syringeType } = props;
+  const [exporting, setExporting] = useState(false);
 
   const grouped = useMemo(
     () => DOSE_PALETTE.map((d) => ({ ...d, count: points.filter((p) => p.units === d.units).length })).filter((i) => i.count > 0),
@@ -47,29 +51,54 @@ export function MapaSummary(props: MapaSummaryProps) {
   const ymd = returnDate.toISOString().slice(0, 10).replace(/-/g, '');
   const gcalUrl = `https://calendar.google.com/calendar/render?action=TEMPLATE&text=${encodeURIComponent(`Retorno Toxina (15 dias) - ${patientName || 'Paciente'}`)}&dates=${ymd}/${ymd}`;
   const whatsappUrl = `https://wa.me/?text=${encodeURIComponent(`Olá ${patientName || ''}! Lembrete da sua reavaliação de toxina botulínica em 15 dias (${returnDate.toLocaleDateString('pt-BR')}).`)}`;
+  const slug = (patientName || 'paciente').toLowerCase().replace(/\s+/g, '-');
 
-  const handlePdf = () => {
-    const doc = new jsPDF();
-    doc.setFontSize(16);
-    doc.text('Mapa de Aplicação - Toxina Botulínica', 14, 18);
-    doc.setFontSize(10);
-    doc.text(`Paciente: ${patientName || 'Não informado'}`, 14, 28);
-    doc.text(`Marca: ${brand} | Lote: ${batchCode || '-'} | Validade: ${expiryLabel || '-'}`, 14, 34);
-    doc.text(`Diluição: ${dilutionMode} | Seringa: ${syringeType} | Total: ${totalUnits}U (${draw.syringesNeeded} seringa(s))`, 14, 40);
-    let y = 50;
-    grouped.forEach((g) => {
-      doc.text(`${g.units}U (${g.label}): ${g.count} ponto(s) = ${g.count * g.units}U`, 14, y);
-      y += 6;
-    });
-    if (props.patientSignature) {
-      doc.text('Assinatura Paciente:', 14, y + 8);
-      doc.addImage(props.patientSignature, 'PNG', 14, y + 10, 60, 24);
+  const handleDownloadPng = async () => {
+    setExporting(true);
+    try {
+      const pngUrl = await renderAnnotatedMapDataUrl(photoUrl, points, showGuide);
+      if (!pngUrl) return;
+      const a = document.createElement('a');
+      a.href = pngUrl;
+      a.download = `mapa-facial-${slug}.png`;
+      a.click();
+    } finally {
+      setExporting(false);
     }
-    if (props.professionalSignature) {
-      doc.text('Assinatura Profissional:', 110, y + 8);
-      doc.addImage(props.professionalSignature, 'PNG', 110, y + 10, 60, 24);
+  };
+
+  const handlePdf = async () => {
+    setExporting(true);
+    try {
+      const doc = new jsPDF();
+      doc.setFontSize(16);
+      doc.text('Mapa de Aplicação - Toxina Botulínica', 14, 18);
+      doc.setFontSize(10);
+      doc.text(`Paciente: ${patientName || 'Não informado'}`, 14, 28);
+      doc.text(`Marca: ${brand} | Lote: ${batchCode || '-'} | Validade: ${expiryLabel || '-'}`, 14, 34);
+      doc.text(`Diluição: ${dilutionMode} | Seringa: ${syringeType} | Total: ${totalUnits}U (${draw.syringesNeeded} seringa(s))`, 14, 40);
+
+      const mapPng = await renderAnnotatedMapDataUrl(photoUrl, points, showGuide);
+      if (mapPng) doc.addImage(mapPng, 'PNG', 14, 46, 82, 109);
+
+      let y = 52;
+      grouped.forEach((g) => {
+        doc.text(`${g.units}U (${g.label}): ${g.count} pt(s) = ${g.count * g.units}U`, 104, y);
+        y += 7;
+      });
+      const sigY = 166;
+      if (props.patientSignature) {
+        doc.text('Assinatura Paciente:', 14, sigY);
+        doc.addImage(props.patientSignature, 'PNG', 14, sigY + 2, 60, 24);
+      }
+      if (props.professionalSignature) {
+        doc.text('Assinatura Profissional:', 110, sigY);
+        doc.addImage(props.professionalSignature, 'PNG', 110, sigY + 2, 60, 24);
+      }
+      doc.save(`mapa-toxina-${slug}.pdf`);
+    } finally {
+      setExporting(false);
     }
-    doc.save(`mapa-toxina-${(patientName || 'paciente').toLowerCase().replace(/\s+/g, '-')}.pdf`);
   };
 
   return (
@@ -115,13 +144,14 @@ export function MapaSummary(props: MapaSummaryProps) {
       </div>
 
       <div className="grid grid-cols-2 gap-2">
-        <button type="button" onClick={() => props.onOpenSignature('patient')} className="inline-flex items-center justify-center gap-1.5 rounded-xl border border-stone-300 px-3 py-2 text-xs font-medium text-stone-700 hover:bg-stone-50 min-h-[36px]"><PenTool className="h-3.5 w-3.5" /> {props.patientSignature ? 'Paciente OK' : 'Assin. Paciente'}</button>
-        <button type="button" onClick={() => props.onOpenSignature('professional')} className="inline-flex items-center justify-center gap-1.5 rounded-xl border border-stone-300 px-3 py-2 text-xs font-medium text-stone-700 hover:bg-stone-50 min-h-[36px]"><PenTool className="h-3.5 w-3.5" /> {props.professionalSignature ? 'Profissional OK' : 'Assin. Profissional'}</button>
+        <button type="button" onClick={() => props.onOpenSignature('patient')} className="inline-flex min-h-[36px] items-center justify-center gap-1.5 rounded-xl border border-stone-300 px-3 py-2 text-xs font-medium text-stone-700 hover:bg-stone-50"><PenTool className="h-3.5 w-3.5" /> {props.patientSignature ? 'Paciente OK' : 'Assin. Paciente'}</button>
+        <button type="button" onClick={() => props.onOpenSignature('professional')} className="inline-flex min-h-[36px] items-center justify-center gap-1.5 rounded-xl border border-stone-300 px-3 py-2 text-xs font-medium text-stone-700 hover:bg-stone-50"><PenTool className="h-3.5 w-3.5" /> {props.professionalSignature ? 'Profissional OK' : 'Assin. Profissional'}</button>
       </div>
 
-      <div className="grid grid-cols-2 gap-2">
-        <button type="button" onClick={props.onSave} disabled={props.saving || !patientName.trim()} className="inline-flex items-center justify-center gap-1.5 rounded-xl bg-rose-700 px-3 py-2.5 text-xs font-semibold text-white hover:bg-rose-800 disabled:opacity-50 min-h-[36px]"><Save className="h-4 w-4" /> {props.saving ? 'Salvando...' : 'Salvar Mapa'}</button>
-        <button type="button" onClick={handlePdf} className="inline-flex items-center justify-center gap-1.5 rounded-xl border border-stone-300 px-3 py-2.5 text-xs font-semibold text-stone-800 hover:bg-stone-50 min-h-[36px]"><FileDown className="h-4 w-4" /> Gerar PDF</button>
+      <div className="grid grid-cols-3 gap-2">
+        <button type="button" onClick={props.onSave} disabled={props.saving || !patientName.trim()} className="inline-flex min-h-[36px] items-center justify-center gap-1.5 rounded-xl bg-rose-700 px-2.5 py-2.5 text-xs font-semibold text-white hover:bg-rose-800 disabled:opacity-50"><Save className="h-3.5 w-3.5" /> {props.saving ? 'Salvando...' : 'Salvar'}</button>
+        <button type="button" onClick={() => void handleDownloadPng()} disabled={exporting} className="inline-flex min-h-[36px] items-center justify-center gap-1.5 rounded-xl border border-stone-300 px-2.5 py-2.5 text-xs font-semibold text-stone-800 hover:bg-stone-50 disabled:opacity-50"><Download className="h-3.5 w-3.5" /> Foto PNG</button>
+        <button type="button" onClick={() => void handlePdf()} disabled={exporting} className="inline-flex min-h-[36px] items-center justify-center gap-1.5 rounded-xl border border-stone-300 px-2.5 py-2.5 text-xs font-semibold text-stone-800 hover:bg-stone-50 disabled:opacity-50"><FileDown className="h-3.5 w-3.5" /> PDF</button>
       </div>
 
       <div className="rounded-xl border border-stone-200 bg-stone-50 p-3 text-xs">

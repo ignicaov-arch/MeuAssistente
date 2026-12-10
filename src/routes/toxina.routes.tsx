@@ -1,57 +1,40 @@
-import { Link, Route } from 'react-router-dom';
-import { ArrowLeft, Syringe } from 'lucide-react';
+import { Route } from 'react-router-dom';
+import { ToxinaHubPage } from '../features/toxina/ToxinaHubPage';
+import { AnamneseListPage } from '../features/toxina/anamnese/AnamneseListPage';
+import { AnamneseWizardPage } from '../features/toxina/anamnese/AnamneseWizardPage';
+import { OportunidadesPage } from '../features/toxina/anamnese/OportunidadesPage';
+import { AntesDepoisPage } from '../features/toxina/antes-depois/AntesDepoisPage';
+import { CalculadoraPage } from '../features/toxina/calculadora/CalculadoraPage';
+import { DiluicaoPage } from '../features/toxina/diluicao/DiluicaoPage';
+import { AlertasAnvisaPage } from '../features/toxina/estudo/AlertasAnvisaPage';
+import { ReferenciasPage } from '../features/toxina/estudo/ReferenciasPage';
+import { TeoriaPage } from '../features/toxina/estudo/TeoriaPage';
+import { FormulasPage } from '../features/toxina/formulas/FormulasPage';
+import { FrascoAbertoPage } from '../features/toxina/frasco/FrascoAbertoPage';
+import { GeladeiraPage } from '../features/toxina/geladeira/GeladeiraPage';
+import { IntercorrenciasPage } from '../features/toxina/intercorrencias/IntercorrenciasPage';
+import { MapaPage } from '../features/toxina/mapa/MapaPage';
+import { OrientacoesPage } from '../features/toxina/orientacoes/OrientacoesPage';
+import { ProcedimentosPage } from '../features/toxina/procedimentos/ProcedimentosPage';
 
-function ToxinaModulePlaceholder({ title }: { title: string }) {
-  return (
-    <div className="glass-card p-6 sm:p-8 max-w-2xl space-y-4">
-      <div className="flex items-center gap-3">
-        <div className="w-10 h-10 rounded-xl bg-[var(--blush-soft)] text-[var(--blush)] flex items-center justify-center">
-          <Syringe width={20} height={20} className="shrink-0" />
-        </div>
-        <div>
-          <p className="text-xs uppercase tracking-widest text-[var(--muted)]">
-            Pilar Toxina
-          </p>
-          <h1 className="font-display text-3xl font-semibold text-[var(--ink)]">
-            {title}
-          </h1>
-        </div>
-      </div>
-      <p className="text-sm text-[var(--muted)]">
-        Módulo clínico em preparação nesta etapa da plataforma.
-      </p>
-      <Link to="/" className="btn-secondary inline-flex text-sm">
-        <ArrowLeft width={16} height={16} className="shrink-0" />
-        Voltar ao painel
-      </Link>
-    </div>
-  );
-}
-
-const TOXINA_PATHS: Array<{ path: string; title: string }> = [
-  { path: '/toxina', title: 'Central de Toxina Botulínica' },
-  { path: '/toxina/calculadora', title: 'Calculadora Clínica' },
-  { path: '/toxina/diluicao', title: 'Diluição & Reconstituição' },
-  { path: '/toxina/mapa', title: 'Mapa Facial de Aplicação' },
-  { path: '/toxina/frasco-aberto', title: 'Controle de Frasco Aberto 24h' },
-  { path: '/toxina/anamnese', title: 'Anamnese Inteligente' },
-  { path: '/toxina/anamnese/ficha', title: 'Ficha de Anamnese' },
-  { path: '/toxina/anamnese/oportunidades', title: 'Oportunidades Clínicas' },
-  { path: '/toxina/orientacoes', title: 'Orientações Pós-Procedimento' },
-  { path: '/toxina/formulas', title: 'Fórmulas & Equivalências' },
-  { path: '/toxina/geladeira', title: 'Controle de Geladeira (2°C a 8°C)' },
-  { path: '/toxina/intercorrencias', title: 'Manual de Intercorrências' },
-  { path: '/toxina/antes-depois', title: 'Guia Antes & Depois' },
-  { path: '/toxina/teoria', title: 'Base Teórica & Anatomia' },
-  { path: '/toxina/referencias', title: 'Referências Científicas' },
-  { path: '/toxina/alertas', title: 'Alertas Clínicos' },
-  { path: '/toxina/procedimentos', title: 'Catálogo de Procedimentos' },
+export const toxinaRoutes = [
+  <Route key="/toxina" path="/toxina" element={<ToxinaHubPage />} />,
+  <Route key="/toxina/calculadora" path="/toxina/calculadora" element={<CalculadoraPage />} />,
+  <Route key="/toxina/diluicao" path="/toxina/diluicao" element={<DiluicaoPage />} />,
+  <Route key="/toxina/mapa" path="/toxina/mapa" element={<MapaPage />} />,
+  <Route key="/toxina/frasco-aberto" path="/toxina/frasco-aberto" element={<FrascoAbertoPage />} />,
+  <Route key="/toxina/anamnese" path="/toxina/anamnese" element={<AnamneseListPage />} />,
+  <Route key="/toxina/anamneses" path="/toxina/anamneses" element={<AnamneseListPage />} />,
+  <Route key="/toxina/anamnese/ficha" path="/toxina/anamnese/ficha" element={<AnamneseWizardPage />} />,
+  <Route key="/toxina/anamnese/oportunidades" path="/toxina/anamnese/oportunidades" element={<OportunidadesPage />} />,
+  <Route key="/toxina/oportunidades" path="/toxina/oportunidades" element={<OportunidadesPage />} />,
+  <Route key="/toxina/orientacoes" path="/toxina/orientacoes" element={<OrientacoesPage />} />,
+  <Route key="/toxina/formulas" path="/toxina/formulas" element={<FormulasPage />} />,
+  <Route key="/toxina/geladeira" path="/toxina/geladeira" element={<GeladeiraPage />} />,
+  <Route key="/toxina/intercorrencias" path="/toxina/intercorrencias" element={<IntercorrenciasPage />} />,
+  <Route key="/toxina/antes-depois" path="/toxina/antes-depois" element={<AntesDepoisPage />} />,
+  <Route key="/toxina/teoria" path="/toxina/teoria" element={<TeoriaPage />} />,
+  <Route key="/toxina/referencias" path="/toxina/referencias" element={<ReferenciasPage />} />,
+  <Route key="/toxina/alertas" path="/toxina/alertas" element={<AlertasAnvisaPage />} />,
+  <Route key="/toxina/procedimentos" path="/toxina/procedimentos" element={<ProcedimentosPage />} />,
 ];
-
-export const toxinaRoutes = TOXINA_PATHS.map((item) => (
-  <Route
-    key={item.path}
-    path={item.path}
-    element={<ToxinaModulePlaceholder title={item.title} />}
-  />
-));
