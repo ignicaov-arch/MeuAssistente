@@ -174,7 +174,21 @@
 }
 
 .ed-hero-scrim {
-  background: linear-gradient(90deg, var(--papel) 0%, var(--papel) 38%, rgba(237, 237, 233, 0.86) 56%, rgba(237, 237, 233, 0.14) 76%, rgba(237, 237, 233, 0.02) 100%);
+  background:
+    linear-gradient(180deg, rgba(237, 237, 233, 0.08) 0%, rgba(237, 237, 233, 0) 64%, var(--papel) 100%),
+    linear-gradient(90deg, var(--papel) 0%, var(--papel) 40%, rgba(237, 237, 233, 0.88) 56%, rgba(237, 237, 233, 0.14) 76%, rgba(237, 237, 233, 0.02) 100%);
+}
+
+.ed-hero-mobile-melt {
+  background:
+    linear-gradient(180deg, var(--papel) 0%, rgba(237, 237, 233, 0) 20%, rgba(237, 237, 233, 0) 76%, var(--papel) 100%),
+    linear-gradient(90deg, var(--papel) 0%, rgba(237, 237, 233, 0) 14%, rgba(237, 237, 233, 0) 86%, var(--papel) 100%);
+}
+
+@media (max-width: 639px) {
+  .ed-hide-sm {
+    display: none !important;
+  }
 }
 
 .ed-crop-frame {

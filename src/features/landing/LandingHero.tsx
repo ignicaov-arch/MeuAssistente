@@ -23,9 +23,9 @@ export function LandingHeader() {
 
       <header className="sticky top-0 z-40 bg-[#EDEDE9]/95 backdrop-blur border-b ed-rule">
         <div className="max-w-7xl mx-auto px-4 sm:px-8 h-16 flex items-center justify-between gap-2 sm:gap-4">
-          <Link to="/" className="flex items-center gap-2 sm:gap-2.5 min-w-0 shrink">
+          <Link to="/" className="flex items-center gap-2.5 min-w-0 shrink">
             <BrandLogo size={30} />
-            <span className="ed-serif text-lg sm:text-xl tracking-tight text-[#121519] truncate">
+            <span className="ed-serif text-lg sm:text-xl tracking-tight text-[#121519] whitespace-nowrap">
               MeuAssistente
             </span>
           </Link>
@@ -39,11 +39,11 @@ export function LandingHeader() {
           </nav>
 
           <div className="flex items-center gap-2 sm:gap-2.5 shrink-0">
-            <Link to="/f/diagnostico" className="hidden sm:inline-flex ed-btn-sec">
+            <Link to="/f/diagnostico" className="ed-hide-sm sm:inline-flex ed-btn-sec">
               <span className="ed-dot" aria-hidden="true" />
               Diagnóstico
             </Link>
-            <Link to="/app" className="ed-btn !min-h-[38px] sm:!min-h-[40px] !py-2 !px-3 sm:!px-4 !text-xs sm:!text-sm !gap-2 whitespace-nowrap">
+            <Link to="/app" className="ed-btn !min-h-[38px] sm:!min-h-[40px] !py-2 !px-3.5 sm:!px-4 !text-xs sm:!text-sm !gap-2 whitespace-nowrap">
               <span>Acessar o App</span>
               <ArrowRight width={14} height={14} className="shrink-0" />
             </Link>
@@ -57,7 +57,7 @@ export function LandingHeader() {
 export function LandingHeroSection() {
   return (
     <section id="hero" data-section="hero" className="ed-hero-stage border-b ed-rule">
-      <div className="hidden lg:block absolute inset-0 pointer-events-none z-0" aria-hidden="true">
+      <div className="hidden md:block absolute inset-0 pointer-events-none z-0" aria-hidden="true">
         <img
           src="/images/dra-clara-hero.webp"
           width={1344}
@@ -66,31 +66,18 @@ export function LandingHeroSection() {
           loading="eager"
           decoding="async"
           alt="Dra. Clara Ribeiro, especialista em Harmonização Facial"
-          className="w-full h-full object-cover object-[78%_15%]"
+          className="w-full h-full object-cover object-[84%_14%] lg:object-[78%_14%]"
         />
         <div className="ed-hero-scrim absolute inset-0" />
       </div>
 
-      <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-8 pt-10 pb-12 lg:pt-16 lg:pb-16">
-        <div className="lg:hidden mb-6 ed-crop-frame overflow-hidden bg-[#DCDCD5] aspect-[16/10]">
-          <img
-            src="/images/dra-clara-hero.webp"
-            width={1344}
-            height={756}
-            fetchPriority="high"
-            loading="eager"
-            decoding="async"
-            alt="Dra. Clara Ribeiro, especialista em Harmonização Facial"
-            className="w-full h-full object-cover object-[76%_14%]"
-          />
-        </div>
-
-        <div className="max-w-2xl space-y-6">
-          <p className="ed-mono text-xs text-[#5A5F66]">
+      <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-8 pt-8 pb-10 md:pt-14 md:pb-14 lg:pt-16 lg:pb-16">
+        <div className="max-w-xl lg:max-w-2xl space-y-5 sm:space-y-6">
+          <p className="ed-mono text-[11px] sm:text-xs text-[#5A5F66]">
             Harmonização Facial · Gestão Clínica · Método Validado em Consultório
           </p>
 
-          <h1 className="ed-serif text-4xl sm:text-5xl lg:text-[64px] leading-[1.03] text-[#121519]">
+          <h1 className="ed-serif text-[34px] sm:text-5xl lg:text-[62px] leading-[1.04] text-[#121519] text-balance">
             Chega de improvisar em{' '}
             <span className="relative inline-block">
               <span className="text-[#5A5F66]">planilhas soltas</span>
@@ -115,25 +102,45 @@ export function LandingHeroSection() {
             . Tenha o método clínico que funciona todos os dias.
           </h1>
 
-          <p className="ed-answer-first text-lg sm:text-xl text-[#121519]/85 leading-relaxed max-w-xl">
+          <p className="ed-answer-first text-base sm:text-lg lg:text-xl text-[#121519]/85 leading-relaxed max-w-xl">
             Construído para a rotina real da Dra. Clara Ribeiro e enxugado ao que realmente gera
             precisão na seringa, margem no caixa e constância na agenda. Sem excessos, sem telas
             complicadas: você abre e usa.
           </p>
 
-          <div className="flex flex-wrap items-center gap-3 pt-2">
+          <div className="flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center gap-3 pt-1">
             <Link to="/app" data-cta="primary" className="ed-btn">
               <span>Entrar direto no MeuAssistente</span>
               <ArrowRight width={16} height={16} className="shrink-0" />
             </Link>
-            <a href="#features" className="ed-btn-sec !min-h-[50px] !px-5 !text-sm bg-[#F8F8F5]/90">
+            <a href="#features" className="ed-btn-sec !min-h-[50px] !px-5 !text-sm justify-center bg-[#F8F8F5]/90">
               <span className="ed-dot" aria-hidden="true" />
               Explorar os 4 pilares
             </a>
           </div>
         </div>
 
-        <aside className="mt-12 lg:mt-14 ed-sheet p-5 sm:p-6">
+        <div className="md:hidden mt-7 -mx-4 relative overflow-hidden bg-[#EDEDE9]">
+          <img
+            src="/images/dra-clara-hero-mobile.webp"
+            width={764}
+            height={756}
+            fetchPriority="high"
+            loading="eager"
+            decoding="async"
+            alt="Dra. Clara Ribeiro, especialista em Harmonização Facial"
+            className="w-full max-h-[380px] object-cover object-top"
+          />
+          <div className="ed-hero-mobile-melt absolute inset-0 pointer-events-none" aria-hidden="true" />
+        </div>
+        <p className="md:hidden mt-2 text-center ed-mono text-[10.5px] text-[#5A5F66]">
+          Dra. Clara Ribeiro · 15 anos em Harmonização Facial · BH/MG
+        </p>
+
+        <p className="hidden md:block text-right ed-mono text-[11px] text-[#5A5F66] mt-10 mb-3">
+          Dra. Clara Ribeiro · Idealizadora · Belo Horizonte, MG
+        </p>
+        <aside className="mt-5 md:mt-0 ed-sheet p-5 sm:p-6">
           <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4 text-sm">
             <a href="#problem" className="flex items-baseline justify-between gap-2 border-b sm:border-b-0 lg:border-r ed-rule pb-2 sm:pb-0 lg:pr-4 hover:text-[#C2261B]">
               <span className="font-medium">O diagnóstico da rotina</span>
