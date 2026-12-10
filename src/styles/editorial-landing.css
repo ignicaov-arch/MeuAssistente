@@ -45,6 +45,7 @@
   color: var(--tinta);
   font-family: "Schibsted Grotesk Local", system-ui, sans-serif;
   min-height: 100vh;
+  overflow-x: clip;
 }
 
 .ed-serif {

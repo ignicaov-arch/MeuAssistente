@@ -5,11 +5,11 @@ import { BrandLogo } from '../../components/BrandLogo';
 export function LandingHero() {
   return (
     <>
-      <div className="ed-strip">
-        <div className="max-w-7xl mx-auto px-4 sm:px-8 h-9 flex items-center justify-between gap-4 text-[11px] ed-mono">
-          <p className="flex items-center gap-2.5 truncate">
+      <div className="ed-strip overflow-hidden">
+        <div className="max-w-7xl mx-auto px-4 sm:px-8 h-9 flex items-center justify-between gap-3 text-[11px] ed-mono">
+          <p className="flex items-center gap-2 min-w-0 flex-1">
             <span className="ed-dot" aria-hidden="true" />
-            <span>MeuAssistente · Edição Clínica por Dra. Clara Ribeiro</span>
+            <span className="truncate">MeuAssistente · Edição Clínica por Dra. Clara Ribeiro</span>
           </p>
           <p className="hidden sm:flex items-center gap-5 shrink-0">
             <span>Acesso Aberto para Conferência</span>
@@ -21,10 +21,10 @@ export function LandingHero() {
       </div>
 
       <header className="border-b ed-rule">
-        <div className="max-w-7xl mx-auto px-4 sm:px-8 h-16 flex items-center justify-between gap-4">
-          <Link to="/" className="flex items-center gap-2.5">
-            <BrandLogo size={32} />
-            <span className="ed-serif text-xl tracking-tight text-[#121519]">
+        <div className="max-w-7xl mx-auto px-4 sm:px-8 h-16 flex items-center justify-between gap-2 sm:gap-4">
+          <Link to="/" className="flex items-center gap-2 sm:gap-2.5 min-w-0 shrink">
+            <BrandLogo size={30} />
+            <span className="ed-serif text-lg sm:text-xl tracking-tight text-[#121519] truncate">
               MeuAssistente
             </span>
           </Link>
@@ -35,14 +35,14 @@ export function LandingHero() {
             <a href="#criadora" className="hover:text-[#C2261B] transition-colors">Dra. Clara</a>
           </nav>
 
-          <div className="flex items-center gap-2.5">
+          <div className="flex items-center gap-2 sm:gap-2.5 shrink-0">
             <Link to="/f/diagnostico" className="hidden sm:inline-flex ed-btn-sec">
               <span className="ed-dot" aria-hidden="true" />
               Diagnóstico
             </Link>
-            <Link to="/app" className="ed-btn !min-h-[40px] !py-2 !px-4 !text-sm">
+            <Link to="/app" className="ed-btn !min-h-[38px] sm:!min-h-[40px] !py-2 !px-3 sm:!px-4 !text-xs sm:!text-sm !gap-2 whitespace-nowrap">
               <span>Acessar o App</span>
-              <ArrowRight width={15} height={15} className="shrink-0" />
+              <ArrowRight width={14} height={14} className="shrink-0" />
             </Link>
           </div>
         </div>
