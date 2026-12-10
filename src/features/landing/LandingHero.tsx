@@ -66,40 +66,43 @@ export function LandingHeroSection() {
           loading="eager"
           decoding="async"
           alt="Dra. Clara Ribeiro, especialista em Harmonização Facial"
-          className="w-full h-full object-cover object-[84%_14%] lg:object-[78%_14%]"
+          className="w-full h-full object-cover object-[94%_14%] lg:object-[78%_14%]"
         />
         <div className="ed-hero-scrim absolute inset-0" />
       </div>
 
       <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-8 pt-8 pb-10 md:pt-14 md:pb-14 lg:pt-16 lg:pb-16">
-        <div className="max-w-xl lg:max-w-2xl space-y-5 sm:space-y-6">
+        <div className="md:max-w-[52%] lg:max-w-2xl space-y-5 sm:space-y-6">
           <p className="ed-mono text-[11px] sm:text-xs text-[#5A5F66]">
             Harmonização Facial · Gestão Clínica · Método Validado em Consultório
           </p>
 
-          <h1 className="ed-serif text-[34px] sm:text-5xl lg:text-[62px] leading-[1.04] text-[#121519] text-balance">
+          <h1 className="ed-serif text-[34px] sm:text-[42px] md:text-[38px] lg:text-[62px] leading-[1.04] text-[#121519] text-balance">
             Chega de improvisar em{' '}
-            <span className="relative inline-block">
-              <span className="text-[#5A5F66]">planilhas soltas</span>
-              <svg
-                width={340}
-                height={16}
-                viewBox="0 0 340 16"
-                preserveAspectRatio="none"
-                aria-hidden="true"
-                className="absolute left-0 right-0 top-1/2 -translate-y-1/2 w-full h-3 text-[#C2261B] pointer-events-none"
-              >
-                <path
-                  d="M3 9.6C40 6.2 74 11.4 118 8.4c44-3 82-4.8 126-1.6 34 2.4 62 2.2 93-.6"
-                  fill="none"
-                  stroke="currentColor"
-                  strokeWidth="4"
-                  strokeLinecap="round"
-                  vectorEffect="non-scaling-stroke"
-                />
-              </svg>
-            </span>
-            . Tenha o método clínico que funciona todos os dias.
+            <span className="inline-block whitespace-nowrap">
+              <span className="relative inline-block">
+                <span className="text-[#5A5F66]">planilhas soltas</span>
+                <svg
+                  width={340}
+                  height={16}
+                  viewBox="0 0 340 16"
+                  preserveAspectRatio="none"
+                  aria-hidden="true"
+                  className="absolute left-0 right-0 top-1/2 -translate-y-1/2 w-full h-3 text-[#C2261B] pointer-events-none"
+                >
+                  <path
+                    d="M3 9.6C40 6.2 74 11.4 118 8.4c44-3 82-4.8 126-1.6 34 2.4 62 2.2 93-.6"
+                    fill="none"
+                    stroke="currentColor"
+                    strokeWidth="4"
+                    strokeLinecap="round"
+                    vectorEffect="non-scaling-stroke"
+                  />
+                </svg>
+              </span>
+              .
+            </span>{' '}
+            Tenha o método clínico que funciona todos os dias.
           </h1>
 
           <p className="ed-answer-first text-base sm:text-lg lg:text-xl text-[#121519]/85 leading-relaxed max-w-xl">
@@ -137,9 +140,11 @@ export function LandingHeroSection() {
           Dra. Clara Ribeiro · 15 anos em Harmonização Facial · BH/MG
         </p>
 
-        <p className="hidden md:block text-right ed-mono text-[11px] text-[#5A5F66] mt-10 mb-3">
-          Dra. Clara Ribeiro · Idealizadora · Belo Horizonte, MG
-        </p>
+        <div className="hidden md:flex justify-end mt-10 mb-3">
+          <p className="ed-mono text-[11px] text-[#121519] bg-[#EDEDE9]/85 px-2.5 py-0.5">
+            Dra. Clara Ribeiro · Idealizadora · Belo Horizonte, MG
+          </p>
+        </div>
         <aside className="mt-5 md:mt-0 ed-sheet p-5 sm:p-6">
           <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4 text-sm">
             <a href="#problem" className="flex items-baseline justify-between gap-2 border-b sm:border-b-0 lg:border-r ed-rule pb-2 sm:pb-0 lg:pr-4 hover:text-[#C2261B]">

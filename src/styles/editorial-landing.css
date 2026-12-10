@@ -176,7 +176,7 @@
 .ed-hero-scrim {
   background:
     linear-gradient(180deg, rgba(237, 237, 233, 0.08) 0%, rgba(237, 237, 233, 0) 64%, var(--papel) 100%),
-    linear-gradient(90deg, var(--papel) 0%, var(--papel) 40%, rgba(237, 237, 233, 0.88) 56%, rgba(237, 237, 233, 0.14) 76%, rgba(237, 237, 233, 0.02) 100%);
+    linear-gradient(90deg, var(--papel) 0%, var(--papel) 44%, rgba(237, 237, 233, 0.88) 60%, rgba(237, 237, 233, 0.14) 74%, rgba(237, 237, 233, 0.02) 100%);
 }
 
 .ed-hero-mobile-melt {
