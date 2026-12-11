@@ -52,7 +52,7 @@ export function LoginPage() {
         <div className="glass-card p-6 sm:p-8">
           <div className="flex items-center gap-3 mb-2">
             <BrandLogo size={36} />
-            <h1 className="font-display text-3xl font-semibold text-[var(--ink)]">MeuAssistente</h1>
+            <h1 className="font-display text-3xl font-semibold text-[#4C1C1A]">Unik</h1>
           </div>
           <p className="text-sm text-[var(--muted)] mb-6">
             Acesse sua área clínica segura com autenticação por cookie.

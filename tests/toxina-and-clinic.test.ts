@@ -16,7 +16,7 @@ async function setupAuthedUser() {
     new Request('https://app.test/api/auth/register', {
       method: 'POST',
       headers: { 'content-type': 'application/json' },
-      body: JSON.stringify({ email: 'clinica@test.br', password: 'StrongPassword123', name: 'Dra Clara' }),
+      body: JSON.stringify({ email: 'clinica@test.br', password: 'StrongPassword123', name: 'Equipe Unik' }),
     }),
     ctx.env,
   );

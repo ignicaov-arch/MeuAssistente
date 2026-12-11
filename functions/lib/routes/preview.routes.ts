@@ -6,8 +6,8 @@ import { createUserWithProfile, findUserByEmail, upsertProfile } from '../repos/
 type AppEnv = { Bindings: Env; Variables: { user: AuthUser } };
 export const previewRoutes = new Hono<AppEnv>();
 
-const PREVIEW_EMAIL = 'clara.preview@meuassistente.app';
-const PREVIEW_NAME = 'Dra. Clara Ribeiro';
+const PREVIEW_EMAIL = 'unik.preview@meuassistente.app';
+const PREVIEW_NAME = 'Equipe Unik';
 
 previewRoutes.post('/auth/preview-session', async (c) => {
   if (c.env.ALLOW_OPEN_PREVIEW === 'false') {
@@ -45,7 +45,7 @@ previewRoutes.post('/auth/preview-session', async (c) => {
         council_sigla: null,
         council_uf: null,
         council_number: null,
-        clinic_name: 'Clínica Dra. Clara Ribeiro',
+        clinic_name: 'Unik Clínica & Posicionamento',
         clinic_logo_key: null,
         gcal_ics_url: null,
       },

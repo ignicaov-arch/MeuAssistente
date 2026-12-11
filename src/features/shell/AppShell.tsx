@@ -19,8 +19,8 @@ export function AppShell() {
         <header className="lg:hidden sticky top-0 z-30 bg-white/90 backdrop-blur-md border-b border-[var(--hairline)] px-4 h-14 flex items-center justify-between">
           <Link to="/app" className="flex items-center gap-2">
             <BrandLogo size={32} />
-            <span className="font-display text-xl font-semibold tracking-tight">
-              MeuAssistente
+            <span className="font-display text-xl font-semibold tracking-tight text-[#4C1C1A]">
+              Unik
             </span>
           </Link>
           <div className="flex items-center gap-2">
@@ -55,8 +55,8 @@ export function AppShell() {
                     to={sub.to}
                     className={`min-h-[36px] inline-flex items-center px-3 py-1.5 rounded-xl text-xs font-medium transition-colors ${
                       subActive
-                        ? 'bg-[#1D1D1F] text-white'
-                        : 'bg-[#F5F5F7] text-[#1D1D1F] border border-black/[0.08] hover:bg-black/[0.05]'
+                        ? 'bg-[#4C1C1A] text-[#FCFBF8]'
+                        : 'bg-[#EFE6DB]/75 text-[#231413] border border-[#4C1C1A]/15 hover:bg-[#EFE6DB]'
                     }`}
                   >
                     {sub.label}

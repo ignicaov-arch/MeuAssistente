@@ -31,16 +31,16 @@
 }
 
 .editorial-lp {
-  --papel: #EDEDE9;
-  --prova: #DCDCD5;
-  --folha: #F8F8F5;
-  --tinta: #121519;
-  --grafite: #5A5F66;
-  --noite: #0F1C2E;
-  --vermelho: #C2261B;
-  --vermelho-noite: #F26355;
-  --filete: rgba(18, 21, 25, 0.18);
-  --filete-noite: rgba(237, 237, 233, 0.16);
+  --papel: #F5F0E6;
+  --prova: #E3DAC9;
+  --folha: #FCFBF8;
+  --tinta: #231413;
+  --grafite: #6E5552;
+  --noite: #4C1C1A;
+  --vermelho: #5F221D;
+  --vermelho-noite: #E3DAC9;
+  --filete: rgba(76, 28, 26, 0.18);
+  --filete-noite: rgba(227, 218, 201, 0.22);
   background: var(--papel);
   color: var(--tinta);
   font-family: "Schibsted Grotesk Local", system-ui, sans-serif;
@@ -114,7 +114,7 @@
 
 .ed-btn-light:hover {
   background: var(--vermelho-noite);
-  color: var(--folha);
+  color: var(--noite);
 }
 
 .ed-btn-sec {
@@ -175,14 +175,13 @@
 
 .ed-hero-scrim {
   background:
-    linear-gradient(180deg, rgba(237, 237, 233, 0.08) 0%, rgba(237, 237, 233, 0) 64%, var(--papel) 100%),
-    linear-gradient(90deg, var(--papel) 0%, var(--papel) 44%, rgba(237, 237, 233, 0.88) 60%, rgba(237, 237, 233, 0.14) 74%, rgba(237, 237, 233, 0.02) 100%);
+    linear-gradient(180deg, rgba(245, 240, 230, 0.06) 0%, rgba(245, 240, 230, 0) 68%, rgba(245, 240, 230, 0.45) 100%),
+    linear-gradient(90deg, var(--papel) 0%, var(--papel) 49%, rgba(245, 240, 230, 0.85) 54%, rgba(245, 240, 230, 0) 60%);
 }
 
 .ed-hero-mobile-melt {
   background:
-    linear-gradient(180deg, var(--papel) 0%, rgba(237, 237, 233, 0) 20%, rgba(237, 237, 233, 0) 76%, var(--papel) 100%),
-    linear-gradient(90deg, var(--papel) 0%, rgba(237, 237, 233, 0) 14%, rgba(237, 237, 233, 0) 86%, var(--papel) 100%);
+    linear-gradient(180deg, rgba(245, 240, 230, 0.14) 0%, rgba(245, 240, 230, 0) 14%, rgba(245, 240, 230, 0) 86%, rgba(245, 240, 230, 0.16) 100%);
 }
 
 @media (max-width: 639px) {
@@ -230,7 +229,7 @@
   letter-spacing: 0.06em;
   text-transform: uppercase;
   color: var(--grafite);
-  background: rgba(18, 21, 25, 0.03);
+  background: rgba(76, 28, 26, 0.04);
 }
 
 .ed-faq-item {

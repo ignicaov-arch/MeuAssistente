@@ -3,34 +3,34 @@
         xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
   <url>
     <loc>https://meuassistente.igshub.com.br/</loc>
-    <lastmod>2026-12-10</lastmod>
+    <lastmod>2026-12-11</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
     <image:image>
-      <image:loc>https://meuassistente.igshub.com.br/images/dra-clara-hero.webp</image:loc>
-      <image:title>Dra. Clara Ribeiro · MeuAssistente Método Clínico e Gestão Estética</image:title>
+      <image:loc>https://meuassistente.igshub.com.br/images/unik-hero-editorial.webp</image:loc>
+      <image:title>Unik Marca e Posicionamento — Plataforma Clínica</image:title>
     </image:image>
     <image:image>
-      <image:loc>https://meuassistente.igshub.com.br/images/dra-clara-retrato.webp</image:loc>
-      <image:title>Retrato editorial Dra. Clara Ribeiro</image:title>
+      <image:loc>https://meuassistente.igshub.com.br/images/unik-brand-editorial.webp</image:loc>
+      <image:title>Selo Editorial Unik Marca e Posicionamento</image:title>
     </image:image>
   </url>
   <url>
     <loc>https://meuassistente.igshub.com.br/f/diagnostico</loc>
-    <lastmod>2026-12-10</lastmod>
+    <lastmod>2026-12-11</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://meuassistente.igshub.com.br/privacidade</loc>
-    <lastmod>2026-12-10</lastmod>
-    <changefreq>yearly</changefreq>
-    <priority>0.4</priority>
+    <lastmod>2026-12-11</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
   </url>
   <url>
     <loc>https://meuassistente.igshub.com.br/termos</loc>
-    <lastmod>2026-12-10</lastmod>
-    <changefreq>yearly</changefreq>
-    <priority>0.4</priority>
+    <lastmod>2026-12-11</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
   </url>
 </urlset>

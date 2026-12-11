@@ -1,16 +1,9 @@
-# MeuAssistente
+# Unik
 
-> Método clínico e sistema de gestão estética desenvolvido para a rotina da Dra. Clara Ribeiro (@draclaraemiliaribeiro, Belo Horizonte/MG), reunindo cálculo e mapa de toxina botulínica com foto do paciente, precificação real, fluxo de caixa, agenda integrada ao Google Calendar, campanhas, estúdio interno e captação de leads.
+> Método clínico e gestão estética da Unik: mapa de toxina com foto, precificação real, fluxo de caixa, agenda integrada ao Google Calendar, campanhas e captação de leads LGPD.
 
-## Páginas Oficiais
-- [Página Inicial (Apresentação Editorial)](https://meuassistente.igshub.com.br/): Apresentação do método, pilares do sistema e posicionamento da Dra. Clara Ribeiro.
-- [Acesso ao Sistema (/app)](https://meuassistente.igshub.com.br/app): Plataforma operacional completa para uso diário na clínica.
-- [Diagnóstico Clínico de Leads](/f/diagnostico): Formulário público LGPD para captação e qualificação de pacientes.
-- [Política de Privacidade LGPD](/privacidade): Transparência de dados, direitos do titular e encarregado (DPO).
-- [Termos de Uso](/termos): Regras operacionais e responsabilidades profissionais.
-
-## Os 4 Pilares do MeuAssistente
-1. **Suíte Clínica de Toxina**: Diluição e reconstituição, mapa facial com foto do paciente e régua de 1 mL, calculadora anatômica, rastreabilidade de frasco aberto e protocolos de segurança.
-2. **Gestão & Margem**: Precificação com custos fixos, taxas de maquininha e ocupação de agenda, fluxo de caixa mensal, prontuário de pacientes e espelhamento Google Calendar.
-3. **Crescimento & Estúdio Interno**: Calendário anual de 12 campanhas, estratégia de Grupo VIP, aumento de ticket e estúdio interno sem depender de links externos.
-4. **Captação & Operação**: Formulário público de diagnóstico com painel de performance, links confiáveis de insumos e central de tickets de suporte.
+- [Página Inicial (Unik)](https://meuassistente.igshub.com.br/): Apresentação oficial da plataforma clínica Unik.
+- [Aplicativo Operacional (/app)](https://meuassistente.igshub.com.br/app): Acesso direto para conferência dos módulos clínicos, financeiros e comerciais.
+- [Formulário de Diagnóstico LGPD](https://meuassistente.igshub.com.br/f/diagnostico): Captação estruturada de pacientes com consentimento granular.
+- [Política de Privacidade](https://meuassistente.igshub.com.br/privacidade): Diretrizes LGPD e contato do DPO.
+- [Termos de Uso](https://meuassistente.igshub.com.br/termos): Condições operacionais e responsabilidade técnica.

@@ -99,7 +99,7 @@ export function OrientacoesPage() {
       <div className="grid gap-4 rounded-xl border border-slate-200 bg-white p-4 sm:grid-cols-3">
         <div>
           <label className="mb-1 block text-xs font-semibold text-slate-700">Nome da paciente</label>
-          <input type="text" value={patientName} onChange={(e) => setPatientName(e.target.value)} placeholder="Ex: Maria Clara" className="w-full rounded-lg border border-slate-300 px-3 py-2 text-base" />
+          <input type="text" value={patientName} onChange={(e) => setPatientName(e.target.value)} placeholder="Ex: Maria Silva" className="w-full rounded-lg border border-slate-300 px-3 py-2 text-base" />
         </div>
         <div>
           <label className="mb-1 block text-xs font-semibold text-slate-700">WhatsApp (DDD + número)</label>

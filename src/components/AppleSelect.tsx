@@ -72,7 +72,7 @@ export function AppleSelect({
         aria-label={ariaLabel}
         disabled={disabled}
         onClick={handleToggle}
-        className={`w-full ${triggerHeight} flex items-center justify-between gap-2 rounded-xl border border-black/[0.14] bg-white text-left text-[#1D1D1F] transition focus:outline-none focus:border-[#0071E3] focus:ring-2 focus:ring-[#0071E3]/20 disabled:opacity-50 cursor-pointer`}
+        className={`w-full ${triggerHeight} flex items-center justify-between gap-2 rounded-xl border border-[#4C1C1A]/20 bg-white text-left text-[#231413] transition focus:outline-none focus:border-[#5F221D] focus:ring-2 focus:ring-[#5F221D]/20 disabled:opacity-50 cursor-pointer`}
       >
         <span className={`truncate ${selected ? 'text-[#1D1D1F] font-medium' : 'text-[#6E6E73]'}`}>
           {selected ? selected.label : placeholder}

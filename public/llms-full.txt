@@ -1,28 +1,25 @@
-# MeuAssistente · Documentação Completa (GEO 2026)
+# Unik — Documentação Completa do Sistema Clínico
 
-## Visão Geral
-O MeuAssistente é uma plataforma web (Cloudflare Pages + Workers + D1 + KV) criada originalmente para a bancada clínica da **Dra. Clara Ribeiro** (`@draclaraemiliaribeiro`), especialista com 15 anos de prática em Harmonização Facial em Belo Horizonte (MG). O sistema condensa o que funciona todos os dias no consultório sem planilhas soltas ou excessos operacionais.
+A plataforma **Unik** (`https://meuassistente.igshub.com.br`) reúne em um único sistema web os quatro pilares da rotina de uma clínica estética de harmonização facial:
 
-## Autoria e Critério Clínico
-- **Idealizadora:** Dra. Clara Ribeiro (`@draclaraemiliaribeiro`, Belo Horizonte · MG)
-- **Princípio Clínico:** Planejamento individualizado e naturalidade sem excessos ("Você não precisa de um rosto novo. Precisa olhar no espelho e gostar do que vê.").
-- **Site Oficial:** https://meuassistente.igshub.com.br/
-- **Aplicativo:** https://meuassistente.igshub.com.br/app
+- **Marca & Posicionamento:** Unik (`UNIK · MARCA & POSICIONAMENTO`)
+- **Acesso Atual:** Ambiente `/app` liberado para conferência direta sem tela de login.
 
-## Módulos Integrados
-1. **Toxina Botulínica (`/app/toxina` e `/app/toxina/mapa`):**
-   - Diluição e reconstituição para marcas comerciais usuais.
-   - Mapa facial interativo com upload de foto do paciente, 6 protocolos de aplicação e régua visual de seringa 1 mL / 0,5 mL com exportação PNG/PDF.
-   - Controle de frasco aberto e rastreabilidade clínica por lote.
-2. **Gestão Financeira e Agenda (`/app/precificacao`, `/app/fluxo-caixa`, `/app/agenda`, `/app/pacientes`):**
-   - Cálculo de hora clínica, custos fixos, taxas de parcelamento e margem líquida por procedimento.
-   - Fluxo de caixa mensal com metas e lançamentos.
-   - Agenda mensal e horária conectada ao Google Calendar (.ics) com tags de campanha.
-   - Cadastro e histórico clínico de pacientes.
-3. **Campanhas e Estúdio Interno (`/app/campanhas`, `/app/estrategias`, `/app/aumento-ticket`, `/app/biblioteca`):**
-   - Planejamento anual com 12 campanhas mensais.
-   - Estratégias de Grupo VIP, Urna Premiada, Reativação 24h/48h/72h e combos de aumento de ticket.
-   - Biblioteca e estúdio interno de scripts e peças editáveis dentro do próprio sistema.
-4. **Captação e Operação (`/f/diagnostico`, `/app/leads`, `/app/links-confiaveis`, `/app/suporte`):**
-   - Formulário público de diagnóstico com consentimento LGPD e painel de performance de leads.
-   - Curadoria de links confiáveis de insumos clínicos e central de tickets de suporte.
+## Pilares do Aplicativo
+
+1. **Suíte Clínica de Toxina (`/app/toxina`)**
+   - Calculadora de diluição e equivalência entre marcas comerciais (Botox, Dysport, Xeomin, Nabota, Botulift, Botulim, Prosigne, Letybo).
+   - Mapa facial com upload de foto do paciente, marcação de pontos por cor em 6 protocolos anatômicos, régua de seringa 1 mL e exportação em PNG/PDF.
+   - Rastreamento de frasco aberto (validade 24h), anamnese guiada e orientações pós-procedimento.
+
+2. **Gestão & Margem (`/app/precificacao`, `/app/fluxo-de-caixa`, `/app/agenda`, `/app/pacientes`)**
+   - Precificação considerando custos fixos, ocupação real de agenda, horas trabalhadas e taxa da maquininha por parcela.
+   - Fluxo de caixa mensal com meta de faturamento e prontuário de pacientes.
+   - Agenda visual integrada ao Google Calendar via feed ICS.
+
+3. **Crescimento & Estúdio Interno (`/app/campanhas`, `/app/estrategias`, `/app/aumento-ticket`, `/app/biblioteca`)**
+   - Planejamento de campanhas mensais de 7 a 15 dias, estratégias avançadas (Grupo VIP, Urna Premiada, Reativação) e estúdio interno editável sem depender de links externos.
+
+4. **Captação & Operação (`/app/leads`, `/f/diagnostico`, `/app/links-confiaveis`, `/app/suporte`)**
+   - Formulário público de diagnóstico com consentimento LGPD e painel de conversão.
+   - Curadoria de fornecedores confiáveis e central de tickets de suporte.

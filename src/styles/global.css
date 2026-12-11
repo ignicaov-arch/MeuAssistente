@@ -5,30 +5,30 @@
 @theme {
   --font-display: 'Inter', -apple-system, BlinkMacSystemFont, 'SF Pro Display', system-ui, sans-serif;
   --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'SF Pro Text', system-ui, sans-serif;
-  --color-bg: #F5F5F7;
+  --color-bg: #F7F4EE;
   --color-surface: #FFFFFF;
-  --color-ink: #1D1D1F;
-  --color-muted: #6E6E73;
-  --color-blush: #1D1D1F;
-  --color-blush-soft: #ECEEF2;
-  --color-gold: #0071E3;
-  --color-gold-soft: #EBF4FF;
-  --color-sage: #1E7E4E;
-  --color-sage-soft: #E9F7EF;
+  --color-ink: #231413;
+  --color-muted: #6E5552;
+  --color-blush: #5F221D;
+  --color-blush-soft: #EFE6DB;
+  --color-gold: #4C1C1A;
+  --color-gold-soft: #E9DFD1;
+  --color-sage: #1E6B45;
+  --color-sage-soft: #E9F5EE;
 }
 
 :root {
-  --bg: #F5F5F7;
+  --bg: #F7F4EE;
   --surface: #FFFFFF;
-  --ink: #1D1D1F;
-  --muted: #6E6E73;
-  --blush: #1D1D1F;
-  --blush-soft: #ECEEF2;
-  --gold: #0071E3;
-  --gold-soft: #EBF4FF;
-  --sage: #1E7E4E;
-  --sage-soft: #E9F7EF;
-  --hairline: rgba(0, 0, 0, 0.08);
+  --ink: #231413;
+  --muted: #6E5552;
+  --blush: #5F221D;
+  --blush-soft: #EFE6DB;
+  --gold: #4C1C1A;
+  --gold-soft: #E9DFD1;
+  --sage: #1E6B45;
+  --sage-soft: #E9F5EE;
+  --hairline: rgba(76, 28, 26, 0.12);
 }
 
 .font-display,
@@ -58,8 +58,8 @@
 
 .ui-input:focus {
   outline: none;
-  border-color: #0071E3;
-  box-shadow: 0 0 0 3px rgba(0, 113, 227, 0.16);
+  border-color: #5F221D;
+  box-shadow: 0 0 0 3px rgba(95, 34, 29, 0.16);
 }
 
 .btn-primary {
@@ -70,15 +70,15 @@
   min-height: 44px;
   padding: 0 20px;
   border-radius: 9999px;
-  background-color: #1D1D1F;
-  color: #FFFFFF;
+  background-color: #4C1C1A;
+  color: #FCFBF8;
   font-weight: 500;
   transition: transform 0.15s ease, background-color 0.15s ease;
   cursor: pointer;
 }
 
 .btn-primary:hover:not(:disabled) {
-  background-color: #2E2E32;
+  background-color: #5F221D;
 }
 
 .btn-primary:disabled {
@@ -94,15 +94,15 @@
   min-height: 44px;
   padding: 0 20px;
   border-radius: 9999px;
-  background-color: #0071E3;
-  color: #FFFFFF;
+  background-color: #5F221D;
+  color: #FCFBF8;
   font-weight: 500;
   transition: background-color 0.15s ease;
   cursor: pointer;
 }
 
 .btn-gold:hover:not(:disabled) {
-  background-color: #0062C4;
+  background-color: #4C1C1A;
 }
 
 .btn-secondary {
@@ -115,12 +115,12 @@
   border-radius: 9999px;
   background-color: var(--surface);
   color: var(--ink);
-  border: 1px solid rgba(0, 0, 0, 0.12);
+  border: 1px solid rgba(76, 28, 26, 0.16);
   font-weight: 500;
   transition: background-color 0.15s ease;
   cursor: pointer;
 }
 
 .btn-secondary:hover:not(:disabled) {
-  background-color: #F5F5F7;
+  background-color: #EFE6DB;
 }

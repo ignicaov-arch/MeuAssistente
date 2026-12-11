@@ -135,7 +135,7 @@ export function MapaPage() {
           </div>
           <div>
             <label className="block text-xs font-semibold text-[#1D1D1F] mb-1.5">3. Nome do paciente (opcional para marcação)</label>
-            <input type="text" placeholder="Ex.: Maria Clara" value={patientName} onChange={(e) => setPatientName(e.target.value)} className="ui-input text-base" />
+            <input type="text" placeholder="Ex.: Maria Silva" value={patientName} onChange={(e) => setPatientName(e.target.value)} className="ui-input text-base" />
           </div>
         </div>
       </div>

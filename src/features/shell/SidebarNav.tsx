@@ -19,8 +19,8 @@ export function SidebarNav() {
       <div className="px-5 py-5 border-b border-[var(--hairline)] flex items-center gap-2.5 shrink-0">
         <BrandLogo size={36} />
         <div className="min-w-0">
-          <p className="font-display text-xl font-semibold leading-none text-[var(--ink)]">
-            MeuAssistente
+          <p className="font-display text-xl font-semibold leading-none text-[#4C1C1A]">
+            Unik
           </p>
           <p className="text-[11px] text-[var(--muted)] mt-0.5 truncate">
             {user?.name || 'Clínica'}

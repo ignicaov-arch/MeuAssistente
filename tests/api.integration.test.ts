@@ -215,7 +215,7 @@ describe('API Integration & Zero-Trust Request Specs (Real D1 SQLite)', () => {
     );
     expect(meRes.status).toBe(200);
     const me = (await meRes.json()) as { user: { name: string } };
-    expect(me.user.name).toBe('Dra. Clara Ribeiro');
+    expect(me.user.name).toBe('Equipe Unik');
 
     const blockedRes = await app.fetch(
       new Request('https://app.test/api/auth/preview-session', { method: 'POST' }),

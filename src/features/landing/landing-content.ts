@@ -32,16 +32,16 @@ export interface LandingFaq {
 }
 
 export const FOUNDER_PROFILE = {
-  handle: '@draclaraemiliaribeiro',
-  name: 'Dra. Clara Ribeiro',
-  experience: '15 anos em Harmonização Facial',
-  location: 'Belo Horizonte · MG',
-  quote: 'Você não precisa de um rosto novo. Precisa olhar no espelho e gostar do que vê.',
-  ethics: 'Nem tudo o que é possível fazer em um rosto deveria ser feito.',
+  handle: 'UNIK · MARCA & POSICIONAMENTO',
+  name: 'Unik',
+  experience: 'Identidade, Método Clínico & Gestão Estética',
+  location: 'Plataforma Digital · Brasil',
+  quote: 'Posicionamento forte começa na organização invisível que sustenta cada atendimento.',
+  ethics: 'Clareza clínica na execução, margem protegida no caixa e constância na experiência da paciente.',
   storyLead:
-    'O MeuAssistente nasceu na bancada da Dra. Clara Ribeiro para resolver a rotina real do consultório, sem excessos nem telas complicadas.',
+    'A Unik reuniu em um único ambiente o que realmente sustenta uma clínica estética posicionada: precisão técnica, margem saudável e presença comercial consistente.',
   storyBody:
-    'Depois de testar planilhas soltas, aplicativos desconexos e materiais espalhados no Canva, ela condensou exatamente o que funciona todos os dias na clínica: aplicação de toxina com foto, precificação que protege margem, agenda espelhada, campanhas prontas e captação organizada. Agora esse método sai do consultório dela direto para as suas mãos.',
+    'Em vez de alternar entre planilhas soltas, aplicativos desconexos e peças espalhadas em links externos, a Unik concentra aplicação de toxina com foto, precificação real, agenda espelhada, campanhas anuais, estúdio interno editável e captação de leads com LGPD em uma rotina limpa que você abre e usa todos os dias.',
 };
 
 export const LANDING_PROBLEMS: LandingProblem[] = [
@@ -161,7 +161,7 @@ export const LANDING_CHAPTERS: LandingChapter[] = [
 
 export const LANDING_FAQS: LandingFaq[] = [
   {
-    q: 'O que o MeuAssistente resolve na rotina clínica?',
+    q: 'O que a plataforma Unik resolve na rotina clínica?',
     a: 'Unifica cálculo e mapa facial de toxina com foto, precificação, fluxo de caixa, agenda integrada ao Google Calendar, campanhas e captação de leads em um único sistema.',
   },
   {
